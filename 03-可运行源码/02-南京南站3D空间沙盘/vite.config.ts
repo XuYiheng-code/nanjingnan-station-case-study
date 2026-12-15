@@ -5,6 +5,7 @@ export default defineConfig({
   plugins: [react()],
   base: './',
   build: {
+    assetsInlineLimit: 2 * 1024 * 1024,
     rollupOptions: {
       input: 'app.html',
     },

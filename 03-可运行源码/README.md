@@ -1,41 +1,22 @@
-# 可运行源码放置规则
+# 可运行源码说明
 
-这个目录只放后续还会继续编码、调试或复用的项目。每个项目独立成文件夹，不把多个项目混在同一套 `src/` 里。
+本目录收录「南雍治道 · 南京南站案例研究」已部署至线上服务器的五套核心工程源码（已排除依赖目录、构建产物、服务端上传数据及 `.env` 密钥）：
 
-## 新项目怎么放
+1. **`01-南站协同官-智能体与离线演示/`**
+   - 对应线上：`https://hubcoord.cn/` 与 `https://qaq.hubcoord.cn/assistant.html`
+   - 包含 `nanjing-south-hubcoord` 后端服务（`app.py`、`storage.py`）、部署脚本、测试与离线演示包。
 
-新建项目时用这个结构：
+2. **`02-南京南站3D空间沙盘/`**
+   - 对应线上：`https://view.hubcoord.cn/app.html?view=work&module=model` 与 `module=game`
+   - React + TypeScript + Three.js + Vite 工程，含建筑校核三维模型、行政区划/主体分工图层与三维决策情境。
 
-```text
-项目名/
-├── README.md          # 项目用途、运行方式、数据边界
-├── src/               # 可编辑源码
-├── public/            # 静态资源或演示数据
-├── docs/              # 方案、事实清单、接口说明
-├── qa/                # 截图、验收脚本、测试记录
-├── index.html         # 能直接打开时放这里
-└── package.json       # 需要构建时再放
-```
+3. **`03-案例视频Remotion工程/`**
+   - Remotion 视频工程，用于生成与调整南京南站案例动画。
 
-不是每个项目都必须有这些目录。小型 HTML 页面可以只有 `index.html`、`styles.css` 和 `script.js`；但只要项目会继续开发，就要有自己的 `README.md`。
+4. **`04-策研工作台-policy-workbench/`**
+   - 对应线上：`https://hubcoord.cn/studio/`
+   - 通用案例分析与公共政策条件性推演平台（Python 后端 + Vue 前端 + Docker 部署配置）。
 
-## 现有项目
-
-| 目录 | 用途 | 后续修改放置方式 |
-| --- | --- | --- |
-| `南站协同官-离线演示与源码/` | 智能体工程启动包、规则、证据和评测数据 | 新增 Schema、模拟情景、提示词和评测样例都放在这里 |
-| `南站协同官-离线演示与源码/nanjing-south-hubcoord/static/assistant.html` | 小南案例问答工作台 | 前端在 `static/assistant.*`，RAG 接口在 `app.py`，知识内容在同级 `data/`，浏览器验收在 `ui_assistant_check.py` |
-| `南站工作台网页-hubcoord-case/` | 静态网页展示和协同官入口 | 页面、样式、脚本和展示图片都留在项目内部 |
-| `南京南站3D仿真-station-sim-3d/` | React + Three.js 三维治理沙盘 | 源码进 `src/`，说明进 `docs/`，验收材料进 `qa/` |
-| `案例视频Remotion工程-case-video/` | 案例视频 Remotion 工程 | 时间线、旁白、素材说明和源码留在这里；大体积渲染输出不进 Git |
-
-## 不放这里的东西
-
-- 终版视频、封面、字幕：放 `02-终版案例视频/`
-- 一次性 HTML 成品或汇报页：放 `04-网页成品与展示材料/`
-- Logo、海报、设计系统：放 `05-设计与视觉资产/`
-- 论文稿、访谈原始材料、未脱敏数据：继续留在案例研究主目录对应资料区，不进入作品展示包
-
-## GitHub 约束
-
-本目录可以跟随合集一起上传到 GitHub。依赖包和构建缓存不要上传；根目录 `.gitignore` 已排除 `node_modules`、缓存和 Remotion 渲染输出。
+5. **`05-主页改版工程-homepage-redesign/`**
+   - 对应线上：`https://hubcoord.cn/` 2026-11-12 改版主页
+   - 包含三维序列帧渲染、素材预处理、打包与线上验收脚本。

@@ -1,0 +1,50 @@
+services:
+  workbench:
+    image: policy-workbench-runtime:2026-10-06
+    container_name: policy-workbench
+    init: true
+    restart: unless-stopped
+    env_file:
+      - /opt/policy-workbench/.env
+    environment:
+      GRAPH_BACKEND: local
+      WORKBENCH_AUTH_REQUIRED: "false"
+      WORKBENCH_OPEN_ACCESS: "true"
+      GRAPH_MEMORY_BATCH_SIZE: "20"
+      GRAPH_DRAIN_TIMEOUT_SECONDS: "3600"
+      QWEN_THINKING_BUDGET: "8192"
+      QWEN_STRUCTURED_THINKING_BUDGET: "4096"
+      LLM_MAX_RETRIES: "${LLM_MAX_RETRIES:-0}"
+      LLM_REQUEST_TIMEOUT_SECONDS: "${LLM_REQUEST_TIMEOUT_SECONDS:-600}"
+      WORKBENCH_TRUST_PROXY: "true"
+      WORKBENCH_DATA_DIR: /data
+      WORKBENCH_SECURE_COOKIE: "true"
+      WORKBENCH_COOKIE_PATH: /studio/
+      FLASK_DEBUG: "false"
+    ports:
+      - "127.0.0.1:8163:8163"
+    volumes:
+      - /opt/policy-workbench/current:/app:ro
+      - /opt/policy-workbench/data:/data
+      - /opt/policy-workbench/logs:/app/backend/logs
+    tmpfs:
+      - /tmp:size=128m
+    mem_limit: 3g
+    cpus: 2.0
+    pids_limit: 128
+    stop_grace_period: 45s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8163/health', timeout=5)"]
+      interval: 30s
+      timeout: 7s
+      start_period: 20s
+      retries: 3

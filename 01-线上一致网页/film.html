@@ -1,77 +1,81 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#071926" />
-    <meta name="description" content="南雍治道团队正式参赛案例片：从平台化到智能化，呈现南京南站的治理现场、决策困境与制度边界。" />
-    <title>参赛影像作品｜南京南站治理案例｜南雍治道</title>
-    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./showcase.css?v=20260907-4" />
-  </head>
-  <body class="film-page">
-    <a class="skip-link" href="#film-main">跳到案例视频</a>
-    <main class="film-shell" id="film-main">
-      <div class="film-grid" aria-hidden="true"></div>
-      <header class="film-header">
-        <a class="film-brand" href="index.html" aria-label="返回案例封面">
-          <span class="brand-mark" aria-hidden="true"><img src="./assets/nanyong-mark.svg" alt="" /></span>
-          <span><strong>南雍治道</strong><small>从平台化到智能化</small></span>
-        </a>
-        <nav aria-label="影像作品导航">
-          <a href="story.html">案例故事</a>
-          <a href="analysis.html">案例分析</a>
-          <a href="demo.html">协同实验</a>
-        </nav>
-      </header>
-
-      <div class="film-layout">
-        <section class="film-copy" aria-labelledby="film-title">
-          <p class="kicker">COMPETITION CASE FILM · 正式参赛影像</p>
-          <h1 class="film-title-long" id="film-title">
-            <span>从平台化到智能化：</span>
-            <span>政企共创平台企业</span>
-            <span class="accent">何以化解行政分割难题？</span>
-          </h1>
-          <p>——以南京南站跨区域公共交通枢纽为例。七分四十三秒，从治理现场进入“一区两治”的决策困境，呈现平台企业如何重组协同关系，也追问技术介入之后的权责边界。</p>
-          <dl class="film-meta">
-            <div><dt>作品</dt><dd>正式参赛案例片</dd></div>
-            <div><dt>画幅</dt><dd>16:9 · 1080P</dd></div>
-            <div><dt>团队</dt><dd>南雍治道</dd></div>
-          </dl>
-          <div class="film-voice">
-            <span>旁白版本</span>
-            <div class="film-voice-options" role="group" aria-label="选择旁白版本">
-              <button class="is-active" type="button" data-film-voice="female" aria-pressed="true">女声版</button>
-              <button type="button" data-film-voice="male" aria-pressed="false">男声版</button>
-            </div>
-          </div>
-          <div class="film-actions">
-            <a class="film-download" id="filmDownload" href="../02-视频作品/01-正式参赛案例片/南京南站正式参赛案例片_阿里云女声_含BGM.mp4" download="南京南站正式参赛案例片_女声版_含BGM.mp4">下载当前版本</a>
-            <a class="film-back" href="demo.html">进入南站协同官 <span aria-hidden="true">→</span></a>
-          </div>
-          <p class="film-alt-downloads">本地提交包另附：<a href="../02-视频作品/02-作品导览短片/南站协同官-作品导览视频.mp4">作品导览短片</a><span>·</span>无 BGM 版本可由 Remotion 工程中的 <code>props-nobgm.json</code> 复渲。</p>
-          <p class="film-transcripts">字幕文件：<a href="./assets/films/nanjing-south-competition-female.zh-CN.vtt" download>女声版</a><span>·</span><a href="./assets/films/nanjing-south-competition-male.zh-CN.vtt" download>男声版</a></p>
-        </section>
-
-        <section class="film-stage" aria-label="案例视频播放器">
-          <div class="film-frame" id="filmFrame">
-            <video id="caseFilm" controls playsinline preload="metadata" poster="./assets/films/nanjing-south-competition-poster.webp?v=20260907-4" aria-label="南京南站正式参赛案例片，当前为女声版旁白" data-female-src="../02-视频作品/01-正式参赛案例片/南京南站正式参赛案例片_阿里云女声_含BGM.mp4" data-male-src="../02-视频作品/01-正式参赛案例片/南京南站正式参赛案例片_阿里云男声_含BGM.mp4">
-              <source src="../02-视频作品/01-正式参赛案例片/南京南站正式参赛案例片_阿里云女声_含BGM.mp4" type="video/mp4" />
-              <p>当前浏览器无法播放本视频。请<a href="../02-视频作品/01-正式参赛案例片/南京南站正式参赛案例片_阿里云女声_含BGM.mp4" download>下载视频</a>后观看。</p>
-            </video>
-            <button class="film-play" id="filmPlay" type="button" aria-label="播放南京南站案例视频">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" /></svg>
-              <span>播放正式案例片</span>
-            </button>
-          </div>
-          <div class="film-caption"><span>建议横屏观看并开启声音</span><span id="filmRuntime">7 分 43 秒 · 含背景音乐</span></div>
-          <p class="film-error" id="filmError" role="status" hidden>视频暂时无法载入。可以使用左侧按钮下载后观看。</p>
-        </section>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D2135" />
+  <meta name="description" content="南京南站案例短片（1 分钟）：从碎片化、平台化到智能化。南雍治道 · 南京南站案例研究。" />
+  <title>案例视频 · 南京南站案例短片｜南雍治道</title>
+  <link rel="icon" href="./homepage-assets/20261112/mark.svg" type="image/svg+xml" />
+  <style>
+    :root { --paper:#F3EEE5; --ink:#102A43; --node:#A5483C; --lit:#D98C73; --night:#0D2135; --on:#F1EADF; --soft:rgba(241,234,223,.64); --rule:rgba(241,234,223,.16);
+      --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Songti SC","STSong","Source Han Serif SC","Noto Serif SC","SimSun",serif;
+      --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+      --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace; --g:clamp(16px,4.2vw,64px); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--night); color: var(--on); font: 400 16px/1.75 var(--sans); -webkit-font-smoothing: antialiased; min-height: 100svh; display: flex; flex-direction: column; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--lit); outline-offset: 3px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 22px var(--g); border-bottom: 1px solid var(--rule); }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 500 16px/1 var(--serif); letter-spacing: .14em; }
+    .brand svg { width: 28px; height: 28px; }
+    .back { text-decoration: none; font-size: 14px; letter-spacing: .1em; color: var(--soft); }
+    .back:hover { color: var(--on); }
+    main { flex: 1; width: min(1240px, 100% - 2 * var(--g)); margin: 0 auto; padding: clamp(36px, 6vw, 80px) 0 60px; }
+    .meta { display: flex; justify-content: space-between; font: 500 11px/1 var(--mono); letter-spacing: .2em; color: var(--soft); padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+    h1 { font: 400 clamp(44px, 6vw, 92px)/1.05 var(--serif); letter-spacing: .04em; margin: clamp(24px, 3vw, 40px) 0 clamp(24px, 3vw, 36px); }
+    .player { position: relative; aspect-ratio: 16 / 9; background: #000; box-shadow: 0 50px 90px -50px rgba(0,0,0,.8); }
+    .player video { width: 100%; height: 100%; display: block; }
+    .info { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); margin-top: 34px; }
+    .info p { font: 400 clamp(18px, 1.6vw, 21px)/1.8 var(--serif); }
+    .chapters { list-style: none; border-top: 1px solid var(--rule); }
+    .chapters li { border-bottom: 1px solid var(--rule); }
+    .chapters button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 64px 1fr; width: 100%; padding: 13px 0; font-size: 15px; letter-spacing: .06em; color: var(--soft); }
+    .chapters button:hover, .chapters button:focus-visible { color: var(--on); }
+    .chapters i { font: normal 12px/1.9 var(--mono); color: var(--lit); }
+    .dl { margin-top: 22px; font-size: 13.5px; color: var(--soft); }
+    .dl a { text-underline-offset: 3px; margin-right: 14px; }
+    footer { padding: 24px var(--g); border-top: 1px solid var(--rule); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font: 500 11px/1.8 var(--mono); letter-spacing: .16em; color: var(--soft); }
+    footer a { font-family: var(--sans); letter-spacing: .06em; font-size: 13px; text-underline-offset: 3px; }
+    @media (max-width: 760px) { .info { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="南雍治道，返回首页">
+      <svg viewBox="0 0 256 256" aria-hidden="true"><g fill="#F1EADF"><path d="M121.5 58c-.9 22.8-8.6 39-23.1 48.6-14 9.3-36.7 14.5-68.1 15.6 1.8-8.2 7-14.1 15.5-17.7 8.8-3.7 20.7-5.9 35.8-6.7 10.3-.6 18.3-4.3 24.1-11.2 5.3-6.3 8.4-15.8 9.2-28.6h6.6Z"/><path d="M134.5 58c.9 22.8 8.6 39 23.1 48.6 14 9.3 36.7 14.5 68.1 15.6-1.8-8.2-7-14.1-15.5-17.7-8.8-3.7-20.7-5.9-35.8-6.7-10.3-.6-18.3-4.3-24.1-11.2-5.3-6.3-8.4-15.8-9.2-28.6h-6.6Z"/><path d="M121.5 130.5v18.3c0 11.3-3.9 19.7-11.6 25.1-7.6 5.3-19.6 8-36 8H22.6c1.8-8.5 6.4-14.6 13.8-18.4 7.7-3.9 19.2-6.5 34.4-7.7 18.4-1.5 31.3-4.7 38.6-9.5 6.1-4 10.1-9.3 12.1-15.8Z"/><path d="M134.5 130.5v18.3c0 11.3 3.9 19.7 11.6 25.1 7.6 5.3 19.6 8 36 8h51.3c-1.8-8.5-6.4-14.6-13.8-18.4-7.7-3.9-19.2-6.5-34.4-7.7-18.4-1.5-31.3-4.7-38.6-9.5-6.1-4-10.1-9.3-12.1-15.8Z"/><path d="M121.5 188.5v18.3c0 10.7-3.5 18.5-10.4 23.3-7 4.9-17.8 7.3-32.5 7.3H14c1.8-8.4 6.3-14.4 13.5-18.1 7.4-3.8 18.4-6.2 33-7.4 18.7-1.4 32.5-4.7 41.5-9.7 8.2-4.6 14.7-9.1 19.5-13.7Z"/><path d="M134.5 188.5v18.3c0 10.7 3.5 18.5 10.4 23.3 7 4.9 17.8 7.3 32.5 7.3H242c-1.8-8.4-6.3-14.4-13.5-18.1-7.4-3.8-18.4-6.2-33-7.4-18.7-1.4-32.5-4.7-41.5-9.7-8.2-4.6-14.7-9.1-19.5-13.7Z"/></g><circle cx="128" cy="38" r="15" fill="#D98C73"/></svg>
+      <span>南雍治道</span>
+    </a>
+    <a class="back" href="./#m3">返回首页 ↩</a>
+  </header>
+  <main>
+    <div class="meta"><span>03 / CASE FILM</span><span>01:00</span></div>
+    <h1>案例视频</h1>
+    <div class="player">
+      <video id="film" controls playsinline preload="metadata" poster="./homepage-assets/20261112/film/poster.jpg" aria-label="南京南站案例短片，1 分钟，中文字幕已内嵌">
+        <source src="./homepage-assets/20261112/film/nanjing-south-film-60s.mp4" type="video/mp4" media="(min-width: 700px)" />
+        <source src="./homepage-assets/20261112/film/nanjing-south-film-60s-720.mp4" type="video/mp4" />
+        <p>当前浏览器无法播放，请<a href="./homepage-assets/20261112/film/nanjing-south-film-60s.mp4" download>下载视频</a>。</p>
+      </video>
+    </div>
+    <div class="info">
+      <div>
+        <p>同一座车站，横跨雨花台区和江宁区。短片沿“碎片化—平台化—智能化”三段，用南京南站三维模型、调研现场与平台材料，交代政企共创平台企业如何把分散的服务事项重新组织起来。</p>
+        <p class="dl">下载：<a href="./homepage-assets/20261112/film/nanjing-south-film-60s.mp4" download="南京南站案例短片_1080p.mp4">1080p</a><a href="./homepage-assets/20261112/film/nanjing-south-film-60s-720.mp4" download="南京南站案例短片_720p.mp4">720p</a></p>
       </div>
-
-      <footer class="film-footer"><span>清华大学 · 2026 中国智能社会治理公共政策案例分析大赛</span><span>CASE PRESENTATION · NANJING SOUTH STATION</span></footer>
-    </main>
-    <script src="./showcase.js?v=20260907-5" defer></script>
-  </body>
+      <ol class="chapters" aria-label="章节">
+        <li><button type="button" data-t="4.6"><i>00:05</i>南京南站</button></li>
+        <li><button type="button" data-t="12"><i>00:12</i>01 碎片化</button></li>
+        <li><button type="button" data-t="29"><i>00:29</i>02 平台化</button></li>
+        <li><button type="button" data-t="38"><i>00:38</i>03 智能化</button></li>
+        <li><button type="button" data-t="46.5"><i>00:47</i>边界与重组</button></li>
+      </ol>
+    </div>
+  </main>
+  <footer><span>NANJING SOUTH STATION / 2026</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">苏ICP备2026057101号-2</a></footer>
+  <script>
+    const v = document.getElementById('film');
+    document.querySelectorAll('.chapters button').forEach(b => b.addEventListener('click', () => { v.currentTime = parseFloat(b.dataset.t); v.play().catch(() => {}); }));
+  </script>
+</body>
 </html>

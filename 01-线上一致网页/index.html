@@ -1,84 +1,368 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#071926" />
-    <meta name="description" content="南雍治道团队参赛案例：从平台化到智能化——政企共创平台企业何以化解行政分割难题？以南京南站跨区域公共交通枢纽为例。" />
-    <title>从平台化到智能化：政企共创平台企业何以化解行政分割难题？｜南雍治道</title>
-    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./showcase.css" />
-  </head>
-  <body class="cover-page">
-    <a class="skip-link" href="#cover-main">跳到封面内容</a>
-    <div class="cover-progress" aria-hidden="true"><progress max="1000" value="0"></progress></div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F3EEE5" />
+  <meta name="description" content="南雍治道 · 南京南站案例研究：从平台化到智能化——政企共创平台企业何以化解行政分割难题？案例呈现、案例作品集、案例视频、策研平台、三维模型、决策情境与问答助手七个模块。" />
+  <title>从平台化到智能化 · 南京南站案例研究｜南雍治道</title>
+  <link rel="icon" href="./homepage-assets/20261112/mark.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" href="./homepage-assets/20261112/seq/hero-00-1600.webp" media="(min-width: 700px)" />
+  <link rel="preload" as="image" href="./homepage-assets/20261112/seq/hero-00-800.webp" media="(max-width: 699px)" />
+  <link rel="stylesheet" href="./homepage-assets/20261112/hub.css?v=2" />
+</head>
+<body>
+<a class="skip" href="#contents">跳到模块目录</a>
 
-    <main id="cover-main" class="cover-hero">
-      <img class="cover-image" src="./assets/nanjing-south-aerial.jpeg" alt="南京南站俯瞰图" />
-      <canvas class="cover-canvas" id="heroCanvas" aria-hidden="true"></canvas>
-      <div class="cover-scrim" aria-hidden="true"></div>
-      <div class="cover-grid" aria-hidden="true"></div>
-      <div class="cover-signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<!-- ============ NAV (appears after the opening) ============ -->
+<header class="nav" id="nav" aria-label="站点导航">
+  <a class="nav-brand" href="#top" aria-label="南雍治道，回到顶部">
+    <svg class="mark" viewBox="0 0 256 256" aria-hidden="true"><use href="#mark-shape"/></svg>
+    <span>南雍治道</span>
+  </a>
+  <nav class="nav-links" aria-label="七个模块">
+    <a href="#m1"><i>01</i>案例呈现</a><a href="#m2"><i>02</i>案例作品集</a><a href="#m3"><i>03</i>案例视频</a><a href="#m4"><i>04</i>策研平台</a><a href="#m5"><i>05</i>三维模型</a><a href="#m6"><i>06</i>决策情境</a><a href="#m7"><i>07</i>问答助手</a>
+  </nav>
+  <a class="nav-toc" href="#contents">目录</a>
+  <span class="nav-progress" aria-hidden="true"><b id="navBar"></b></span>
+</header>
 
-      <header class="cover-header">
-        <div class="cover-competition">
-          <span class="institution-mark" aria-hidden="true"><img src="./assets/sppm-seal.webp" alt="" /></span>
-          <span>清华大学 · 2026<br />中国智能社会治理公共政策案例分析大赛</span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="mark-shape">
+      <g fill="currentColor">
+        <path d="M121.5 58c-.9 22.8-8.6 39-23.1 48.6-14 9.3-36.7 14.5-68.1 15.6 1.8-8.2 7-14.1 15.5-17.7 8.8-3.7 20.7-5.9 35.8-6.7 10.3-.6 18.3-4.3 24.1-11.2 5.3-6.3 8.4-15.8 9.2-28.6h6.6Z"/><path d="M134.5 58c.9 22.8 8.6 39 23.1 48.6 14 9.3 36.7 14.5 68.1 15.6-1.8-8.2-7-14.1-15.5-17.7-8.8-3.7-20.7-5.9-35.8-6.7-10.3-.6-18.3-4.3-24.1-11.2-5.3-6.3-8.4-15.8-9.2-28.6h-6.6Z"/>
+        <path d="M121.5 130.5v18.3c0 11.3-3.9 19.7-11.6 25.1-7.6 5.3-19.6 8-36 8H22.6c1.8-8.5 6.4-14.6 13.8-18.4 7.7-3.9 19.2-6.5 34.4-7.7 18.4-1.5 31.3-4.7 38.6-9.5 6.1-4 10.1-9.3 12.1-15.8Z"/><path d="M134.5 130.5v18.3c0 11.3 3.9 19.7 11.6 25.1 7.6 5.3 19.6 8 36 8h51.3c-1.8-8.5-6.4-14.6-13.8-18.4-7.7-3.9-19.2-6.5-34.4-7.7-18.4-1.5-31.3-4.7-38.6-9.5-6.1-4-10.1-9.3-12.1-15.8Z"/>
+        <path d="M121.5 188.5v18.3c0 10.7-3.5 18.5-10.4 23.3-7 4.9-17.8 7.3-32.5 7.3H14c1.8-8.4 6.3-14.4 13.5-18.1 7.4-3.8 18.4-6.2 33-7.4 18.7-1.4 32.5-4.7 41.5-9.7 8.2-4.6 14.7-9.1 19.5-13.7Z"/><path d="M134.5 188.5v18.3c0 10.7 3.5 18.5 10.4 23.3 7 4.9 17.8 7.3 32.5 7.3H242c-1.8-8.4-6.3-14.4-13.5-18.1-7.4-3.8-18.4-6.2-33-7.4-18.7-1.4-32.5-4.7-41.5-9.7-8.2-4.6-14.7-9.1-19.5-13.7Z"/>
+      </g>
+      <circle cx="128" cy="38" r="15" fill="#A5483C"/>
+    </g>
+  </defs>
+</svg>
+
+<main id="main">
+
+<!-- ============ OPENING ============ -->
+<section class="hero pin" id="top" data-scene="hero" aria-labelledby="hero-title">
+  <div class="stage">
+    <div class="hero-grid" aria-hidden="true"></div>
+
+    <!-- logo, split into its three tiers + node -->
+    <div class="hero-mark" aria-hidden="true">
+      <svg viewBox="0 0 256 256">
+        <g class="tier t1"><path d="M121.5 58c-.9 22.8-8.6 39-23.1 48.6-14 9.3-36.7 14.5-68.1 15.6 1.8-8.2 7-14.1 15.5-17.7 8.8-3.7 20.7 -5.9 35.8-6.7 10.3-.6 18.3-4.3 24.1-11.2 5.3-6.3 8.4-15.8 9.2-28.6h6.6Z"/><path d="M134.5 58c.9 22.8 8.6 39 23.1 48.6 14 9.3 36.7 14.5 68.1 15.6-1.8-8.2-7-14.1-15.5-17.7-8.8-3.7-20.7-5.9-35.8-6.7-10.3-.6-18.3-4.3-24.1-11.2-5.3-6.3-8.4-15.8-9.2-28.6h-6.6Z"/></g>
+        <g class="tier t2"><path d="M121.5 130.5v18.3c0 11.3-3.9 19.7-11.6 25.1-7.6 5.3-19.6 8-36 8H22.6c1.8-8.5 6.4-14.6 13.8-18.4 7.7-3.9 19.2-6.5 34.4-7.7 18.4-1.5 31.3-4.7 38.6-9.5 6.1-4 10.1-9.3 12.1-15.8Z"/><path d="M134.5 130.5v18.3c0 11.3 3.9 19.7 11.6 25.1 7.6 5.3 19.6 8 36 8h51.3c-1.8-8.5-6.4-14.6-13.8-18.4-7.7-3.9-19.2-6.5-34.4-7.7-18.4-1.5-31.3-4.7-38.6-9.5-6.1-4-10.1-9.3-12.1-15.8Z"/></g>
+        <g class="tier t3"><path d="M121.5 188.5v18.3c0 10.7-3.5 18.5-10.4 23.3-7 4.9-17.8 7.3-32.5 7.3H14c1.8-8.4 6.3-14.4 13.5-18.1 7.4-3.8 18.4-6.2 33-7.4 18.7-1.4 32.5-4.7 41.5-9.7 8.2-4.6 14.7-9.1 19.5-13.7Z"/><path d="M134.5 188.5v18.3c0 10.7 3.5 18.5 10.4 23.3 7 4.9 17.8 7.3 32.5 7.3H242c-1.8-8.4-6.3-14.4-13.5-18.1-7.4-3.8-18.4-6.2-33-7.4-18.7-1.4-32.5-4.7-41.5-9.7-8.2-4.6-14.7-9.1-19.5-13.7Z"/></g>
+        <g class="nodeg"><circle class="node" cx="128" cy="38" r="15"/></g>
+      </svg>
+    </div>
+
+    <div class="hero-intro">
+      <p class="wordmark">南雍治道</p>
+      <p class="wordmark-en">NANYONG ZHIDAO</p>
+      <p class="hero-intro-line">南京南站 · 跨区域公共交通枢纽案例研究</p>
+    </div>
+
+    <!-- real 3D model, scroll-scrubbed -->
+    <canvas class="seq hero-seq" id="heroSeq" aria-hidden="true"></canvas>
+
+    <ol class="hero-rail" aria-hidden="true">
+      <li data-step="0"><i>01</i>碎片化</li>
+      <li data-step="1"><i>02</i>平台化</li>
+      <li data-step="2"><i>03</i>智能化</li>
+    </ol>
+
+    <div class="hero-captions" aria-hidden="true">
+      <div class="cap" data-cap="0">
+        <span class="cap-k">01 / 碎片化</span>
+        <p>南京南站横跨雨花台区和江宁区。地面治理受行政区划分割，地下空间又按资产归属和运营权划分。</p>
+      </div>
+      <div class="cap" data-cap="1">
+        <span class="cap-k">02 / 平台化</span>
+        <p>2024 年，交控万物成立，29 类公共服务改用同一个运营入口。</p>
+      </div>
+      <div class="cap" data-cap="2">
+        <span class="cap-k">03 / 智能化</span>
+        <p>平台找到事，系统把事派给人，人再将现场结果还给系统。</p>
+        <ul class="layers">
+          <li style="--c:#a78748"><b>3F</b>高架候车 · 检票</li>
+          <li style="--c:#496c7c"><b>2F</b>铁路站台 · 15台28线</li>
+          <li style="--c:#448777"><b>1F</b>到达 · 综合换乘</li>
+          <li style="--c:#b57547"><b>B1</b>地下停车 · 接驳</li>
+          <li style="--c:#905663"><b>B2</b>地铁站台</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hero-title">
+      <p class="kicker"><span class="dot"></span>南京南站 · 跨区域公共交通枢纽案例</p>
+      <h1 id="hero-title">
+        <span class="ln ln1">从平台化</span>
+        <span class="ln ln2">到<em>智能化</em></span>
+      </h1>
+      <p class="hero-q ln ln3">政企共创平台企业何以化解行政分割难题？</p>
+      <p class="hero-sub ln ln4">行政边界没有改变，分散的服务事项与责任界面先被重新组织起来。</p>
+      <div class="hero-cta ln ln5">
+        <a class="btn btn-ink" href="presentation.html">进入案例呈现 <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-line" href="#contents">浏览七个模块 <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+
+    <div class="hero-fadeout">
+      <a class="hero-cue" href="#contents"><span>向下滚动</span><i aria-hidden="true"></i></a>
+      <p class="hero-foot" aria-hidden="true"><span>NANJING SOUTH STATION</span><span>南京南站三维模型 · 随滚动展开</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTENTS ============ -->
+<section class="contents" id="contents" aria-labelledby="contents-title">
+  <div class="wrap">
+    <div class="meta"><span>CONTENTS</span><span>七个模块</span></div>
+    <h2 id="contents-title" class="contents-title" data-speed="-0.25">目录</h2>
+    <ol class="toc">
+      <li><a href="#m1"><i>01</i><strong>案例呈现</strong><span>案例叙事 · 理论分析 · 交互图解</span><b aria-hidden="true">→</b></a></li>
+      <li><a href="#m2"><i>02</i><strong>案例作品集</strong><span>教学设计 · 研究框架 · 图谱与推演</span><b aria-hidden="true">→</b></a></li>
+      <li><a href="#m3"><i>03</i><strong>案例视频</strong><span>案例短片 · 1 分钟</span><b aria-hidden="true">→</b></a></li>
+      <li><a href="#m4"><i>04</i><strong>策研平台</strong><span>材料 · 主体关系 · 政策推演</span><b aria-hidden="true">→</b></a></li>
+      <li><a href="#m5"><i>05</i><strong>三维模型</strong><span>枢纽空间 · 行政区划 · 主体分工</span><b aria-hidden="true">→</b></a></li>
+      <li><a href="#m6"><i>06</i><strong>决策情境</strong><span>观察 · 选择 · 复盘</span><b aria-hidden="true">→</b></a></li>
+      <li><a href="#m7"><i>07</i><strong>问答助手</strong><span>小南 · 案例事实 · 相关方模拟</span><b aria-hidden="true">→</b></a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 01 案例呈现 ============ -->
+<section class="mod m1" id="m1" data-scene="m1" aria-labelledby="m1-title">
+  <div class="wrap grid">
+    <div class="copy">
+      <div class="meta"><span>01 / CASE PRESENTATION</span><span>阅读</span></div>
+      <h2 id="m1-title" class="mod-title">案例呈现</h2>
+      <p class="lead">旅客走过的是同一座车站，服务却跨越不同的行政区、部门与产权边界。</p>
+      <p class="desc">沿“碎片化—平台化—智能化”的线索读完案例全文：政企共创平台怎样重新组织服务事项，这一变化又停在哪些制度边界上。</p>
+      <div class="phase-line" aria-label="碎片化，平台化，智能化">
+        <span>碎片化</span><span>平台化</span><span>智能化</span><b class="phase-fill" aria-hidden="true"></b>
+      </div>
+      <a class="btn btn-ink" href="presentation.html">进入案例呈现 <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="stack" aria-hidden="false">
+      <figure class="card c-back" data-speed="0.35">
+        <img src="./homepage-assets/20261112/field-entrance-700.webp" srcset="./homepage-assets/20261112/field-entrance-700.webp 700w, ./homepage-assets/20261112/field-entrance-1400.webp 1400w" sizes="(max-width: 860px) 70vw, 30vw" width="1400" height="1050" alt="调研照片：南京南站入口雨天客流" loading="lazy" decoding="async" />
+        <figcaption>调研现场 · 南京南站入口</figcaption>
+      </figure>
+      <a class="card c-main" href="presentation.html" data-speed="-0.1" aria-label="打开案例呈现">
+        <img src="./homepage-assets/20261112/presentation-720.webp" srcset="./homepage-assets/20261112/presentation-720.webp 720w, ./homepage-assets/20261112/presentation-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 46vw" width="1440" height="808" alt="案例呈现页面首屏：从平台化到智能化" loading="lazy" decoding="async" />
+      </a>
+      <figure class="card c-front" data-speed="-0.6">
+        <img src="./homepage-assets/20261112/field-traffic-700.webp" srcset="./homepage-assets/20261112/field-traffic-700.webp 700w, ./homepage-assets/20261112/field-traffic-1400.webp 1400w" sizes="(max-width: 860px) 50vw, 20vw" width="1400" height="1050" alt="调研照片：进站高架上排队的车流" loading="lazy" decoding="async" />
+        <figcaption>调研现场 · 进站车流</figcaption>
+      </figure>
+      <span class="ghost-num" data-speed="0.5" aria-hidden="true">01</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 案例作品集 ============ -->
+<section class="mod m2 night" id="m2" data-scene="m2" aria-labelledby="m2-title">
+  <div class="wrap grid">
+    <div class="copy">
+      <div class="meta"><span>02 / CASE PORTFOLIO</span><span>延展</span></div>
+      <h2 id="m2-title" class="mod-title">案例作品集</h2>
+      <p class="lead">教学设计、研究框架、知识图谱与政策推演，收在同一份作品集里。</p>
+      <ol class="idx">
+        <li><i>01</i><div><h3>教学设计</h3><p>把情境认知与决策训练带进课堂。</p></div></li>
+        <li><i>02</i><div><h3>研究框架</h3><p>从机制解释走向条件推演。</p></div></li>
+        <li><i>03</i><div><h3>图谱与推演</h3><p>查看主体关系，比较不同政策情境。</p></div></li>
+      </ol>
+      <a class="btn btn-paper" href="portfolio.html">浏览案例作品集 <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="wall" aria-label="作品集页面节选">
+      <div class="col" data-drift="-1">
+        <a class="tile" href="portfolio.html#case"><img src="./homepage-assets/20261112/pf-overview-960.webp" width="960" height="530" alt="作品集：案例概况与碎片化阶段" loading="lazy" decoding="async"/><span>案例概况</span></a>
+        <a class="tile" href="portfolio.html#platform"><img src="./homepage-assets/20261112/pf-platform-960.webp" width="960" height="571" alt="作品集：策研智能体平台结构图" loading="lazy" decoding="async"/><span>策研智能体平台</span></a>
+        <a class="tile" href="portfolio.html#opening"><img src="./homepage-assets/20261112/portfolio-720.webp" width="720" height="450" alt="作品集首页" loading="lazy" decoding="async"/><span>作品集首页</span></a>
+      </div>
+      <div class="col" data-drift="0.8">
+        <a class="tile" href="portfolio.html#framework"><img src="./homepage-assets/20261112/pf-teaching-960.webp" width="960" height="472" alt="作品集：教学型与研究型案例的理想类型" loading="lazy" decoding="async"/><span>教学型 · 研究型案例</span></a>
+        <a class="tile" href="portfolio.html#decision"><img src="./homepage-assets/20261112/pf-decision-960.webp" width="960" height="530" alt="作品集：决策情境" loading="lazy" decoding="async"/><span>决策情境</span></a>
+        <a class="tile" href="portfolio.html#vision"><img src="./homepage-assets/20261112/pf-review-960.webp" width="960" height="611" alt="作品集：知识与主体表征" loading="lazy" decoding="async"/><span>知识与主体表征</span></a>
+      </div>
+      <div class="col" data-drift="-1.6">
+        <a class="tile" href="portfolio.html#future"><img src="./homepage-assets/20261112/pf-library-960.webp" width="960" height="344" alt="作品集：研究拓展，公共管理案例库" loading="lazy" decoding="async"/><span>公共管理案例库</span></a>
+        <a class="tile" href="portfolio.html#space"><img src="./homepage-assets/20261112/model-720.webp" width="720" height="480" alt="作品集中的三维模型" loading="lazy" decoding="async"/><span>三维模型</span></a>
+        <a class="tile" href="portfolio.html#case"><img src="./homepage-assets/20261112/pf-overview-960.webp" width="960" height="530" alt="" loading="lazy" decoding="async"/><span>案例概况</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 案例视频 ============ -->
+<section class="mod m3 pin" id="m3" data-scene="m3" aria-labelledby="m3-title">
+  <div class="stage">
+    <div class="film-head">
+      <div class="meta"><span>03 / CASE FILM</span><span>观看</span></div>
+      <h2 id="m3-title" class="mod-title film-title">案例视频</h2>
+    </div>
+    <div class="film-frame" id="filmFrame">
+      <img class="film-poster" src="./homepage-assets/20261112/film/poster.jpg" width="1920" height="1080" alt="案例短片画面：南京南站三维模型与“平台化”章节" loading="lazy" decoding="async" />
+      <video id="filmPreview" class="film-preview" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
+        data-src="./homepage-assets/20261112/film/nanjing-south-film-60s-720.mp4"></video>
+      <video id="filmVideo" class="film-video" playsinline controls preload="none" hidden
+        poster="./homepage-assets/20261112/film/poster.jpg" aria-label="南京南站案例短片，1 分钟，中文字幕已内嵌"
+        data-src="./homepage-assets/20261112/film/nanjing-south-film-60s.mp4"
+        data-src-small="./homepage-assets/20261112/film/nanjing-south-film-60s-720.mp4"></video>
+    </div>
+    <div class="film-copy">
+      <div class="film-text">
+        <span class="eyebrow">NANJING SOUTH STATION · 案例短片 · 01:00</span>
+        <p class="film-line">同一座车站，<br />重新组织的服务。</p>
+      </div>
+        <div class="film-actions">
+          <button class="btn btn-paper" type="button" id="filmPlay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg>播放案例短片<small>01:00</small></button>
+          <a class="btn btn-ghost" href="film.html">单独播放页 <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="cover-team" aria-label="南雍治道，从平台化到智能化">
-          <span class="brand-mark team-mark" aria-hidden="true"><img src="./assets/nanyong-mark.svg" alt="" /></span>
-          <span class="cover-team-wordmark"><strong>南雍治道</strong><small>从平台化到智能化</small></span>
+      </div>
+  </div>
+</section>
+
+<!-- ============ 04 策研平台 ============ -->
+<section class="mod m4 pin pin-desktop" id="m4" data-scene="m4" aria-labelledby="m4-title">
+  <div class="stage">
+    <div class="wrap grid">
+      <div class="copy">
+        <div class="meta"><span>04 / POLICY RESEARCH STUDIO</span><span>研究</span></div>
+        <h2 id="m4-title" class="mod-title">策研平台</h2>
+        <p class="claims" aria-label="材料有出处，假设可修改，过程可追溯。">
+          <span data-claim="0">材料有出处，</span><span data-claim="1">假设可修改，</span><span data-claim="2">过程可追溯。</span>
+        </p>
+        <p class="desc">整理案例材料与参考知识，梳理主体关系，做案例分析与条件性政策推演，最后回到证据解释发现。</p>
+        <a class="btn btn-ink" href="studio/">进入策研平台 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="studio">
+        <div class="browser" data-tilt>
+          <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>hubcoord.cn/studio</span></div>
+          <img src="./homepage-assets/20261112/studio-720.webp" srcset="./homepage-assets/20261112/studio-720.webp 720w, ./homepage-assets/20261112/studio-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 46vw" width="1440" height="900" alt="策研平台“我的研究”页面：从已有案例开始推演" loading="lazy" decoding="async" />
         </div>
-      </header>
+        <ol class="steps">
+          <li data-step="0"><i>01</i><h3>材料与知识</h3><p>登记案例事实与理论依据</p></li>
+          <li data-step="1"><i>02</i><h3>主体与关系</h3><p>核对原文，梳理机制与图谱</p></li>
+          <li data-step="2"><i>03</i><h3>政策与情境</h3><p>调整假设，观察多主体互动</p></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
 
-      <section class="cover-copy" aria-labelledby="cover-title">
-        <p class="cover-kicker reveal">FROM PHANTOMIZATION TO INTELLIGENCE · NANJING SOUTH STATION</p>
-        <h1 id="cover-title" class="cover-title reveal">
-          <span class="cover-title-line title-overline">从平台化到智能化：</span>
-          <span class="cover-title-line title-core">政企共创平台企业</span>
-          <span class="cover-title-line title-core accent">何以化解行政分割难题？</span>
-          <span class="cover-title-line title-case">——以南京南站跨区域公共交通枢纽为例</span>
-        </h1>
-        <p class="cover-subtitle reveal">行政边界没有改变，分散的服务事项与责任界面先被重新组织起来。</p>
-        <div class="cover-transformation" aria-label="案例的三阶段变化：从碎片化，经平台化，走向智能化">
-          <span data-phase="fragmentation"><small>01</small>碎片化</span>
-          <i aria-hidden="true"></i>
-          <span data-phase="platformization"><small>02</small>平台化</span>
-          <i aria-hidden="true"></i>
-          <span data-phase="intelligentization"><small>03</small>智能化</span>
+<!-- ============ 05 三维模型 ============ -->
+<section class="mod m5 pin" id="m5" data-scene="m5" aria-labelledby="m5-title">
+  <div class="stage">
+    <canvas class="seq turn-seq" id="turnSeq" aria-hidden="true"></canvas>
+    <div class="wrap m5-layout">
+      <div class="copy">
+        <div class="meta"><span>05 / SPATIAL MODEL</span><span>观察</span></div>
+        <h2 id="m5-title" class="mod-title">三维模型</h2>
+        <p class="desc">旋转、剖切、分层查看南京南站。在站房、站台与地下接驳之间，看枢纽空间、行政区划和主体分工怎样交织在一起。</p>
+        <a class="btn btn-ink" href="https://view.hubcoord.cn/app.html?view=work&amp;module=model">打开三维模型 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="legend">
+        <div class="lg" data-lg="0">
+          <span class="lg-k">行政区划</span>
+          <p>空间连续，边界交错。</p>
+          <ul>
+            <li style="--c:#5f9fa3">雨花台区 · 南站综管办</li>
+            <li style="--c:#c9a77f">江宁区 · 属地管理体系</li>
+            <li style="--c:#c98fa6">秦淮区</li>
+          </ul>
         </div>
-        <div class="cover-actions reveal">
-          <a class="cover-primary" href="story.html">
-            <span><small>01</small>进入案例故事</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
-          </a>
-          <a class="cover-secondary" href="analysis.html">
-            <span><small>02</small>阅读案例分析</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
-          </a>
-          <a class="cover-secondary cover-cad" href="cad/app.html">
-            <span><small>03</small>进入空间沙盘</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
-          </a>
+        <div class="lg" data-lg="1">
+          <span class="lg-k">主体分工</span>
+          <p>铁路、地铁、公安、交管、城管与资产单位，在同一空间里分段负责。</p>
+          <ul>
+            <li style="--c:#4f7f95">铁路运营 · 站房与站台</li>
+            <li style="--c:#5f9fa3">雨花台属地 · 日常综合管理</li>
+            <li style="--c:#c9a77f">江宁属地 · 公共服务与应急</li>
+          </ul>
         </div>
-      </section>
+      </div>
+    </div>
+    <p class="m5-hint" aria-hidden="true">模型视角随滚动旋转 · 进入模型后可拖动、剖切</p>
+  </div>
+</section>
 
-      <aside class="cover-index" aria-label="网站内容索引">
-        <a href="story.html"><span>01</span><strong>案例故事</strong><small>一区两治 · 九龙治水 · 平台进场</small></a>
-        <a href="analysis.html"><span>02</span><strong>案例分析</strong><small>交易成本 · 组织调适 · 制度边界</small></a>
-        <a href="film.html"><span>03</span><strong>影像作品</strong><small>观看南京南站正式参赛案例片</small></a>
-        <a href="demo.html"><span>04</span><strong>协同实验</strong><small>进入可操作的案例智能体</small></a>
-        <a href="cad/app.html"><span>05</span><strong>空间沙盘</strong><small>CAD 底图 · 三维车站 · 运行推演</small></a>
-        <a class="cover-index-assistant" href="assistant.html"><span>06</span><strong>问答助手</strong><small>小南 · 案例问答 · 相关方模拟</small></a>
-      </aside>
+<!-- ============ 06 决策情境 ============ -->
+<section class="mod m6 night" id="m6" data-scene="m6" aria-labelledby="m6-title">
+  <div class="wrap grid">
+    <div class="copy">
+      <div class="meta"><span>06 / DECISION SCENARIO</span><span>体验</span></div>
+      <h2 id="m6-title" class="mod-title">决策情境</h2>
+      <p class="desc">在三维现场观察客流与服务环节，面对跨边界协作中的决策压力。完成任务后复盘：选择的依据是什么，后果落在谁身上。</p>
+      <a class="btn btn-paper" href="https://view.hubcoord.cn/app.html?view=work&amp;module=game">进入决策情境 <span aria-hidden="true">↗</span></a>
+    </div>
+    <a class="slats" href="https://view.hubcoord.cn/app.html?view=work&amp;module=game" aria-label="进入三维现场决策情境">
+      <img class="slats-img" src="./homepage-assets/20261112/game-1440.webp" width="1440" height="960" alt="决策情境界面：南京南站三维现场与现场事实面板" loading="lazy" decoding="async" />
+      <span class="slat" style="--i:0"></span><span class="slat" style="--i:1"></span><span class="slat" style="--i:2"></span><span class="slat" style="--i:3"></span><span class="slat" style="--i:4"></span><span class="slat" style="--i:5"></span>
+    </a>
+  </div>
+  <div class="wrap">
+    <div class="branch">
+      <svg class="branch-svg" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+        <path class="b-path" pathLength="1" d="M20 60 H300 C380 60 400 18 480 18 H560 C620 18 640 60 700 60 H980" />
+        <path class="b-path" pathLength="1" d="M300 60 C380 60 400 102 480 102 H560 C620 102 640 60 700 60" />
+      </svg>
+      <ol class="branch-steps">
+        <li><span>01 / OBSERVE</span><h3>观察现场</h3><p>从具体空间与服务环节发现问题。</p></li>
+        <li><span>02 / DECIDE</span><h3>作出选择</h3><p>把主体、资源与制度边界纳入考虑。</p></li>
+        <li><span>03 / REFLECT</span><h3>回看过程</h3><p>讨论选择依据，理解协同的条件。</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
 
-      <footer class="cover-footer">
-        <span>CASE PRESENTATION · SEPTEMBER 2026</span>
-        <span class="cover-live"><i></i>案例呈现已就绪</span>
-      </footer>
-    </main>
+<!-- ============ 07 问答助手 ============ -->
+<section class="mod m7" id="m7" data-scene="m7" aria-labelledby="m7-title">
+  <div class="wrap grid">
+    <div class="copy">
+      <div class="meta"><span>07 / CASE ASSISTANT</span><span>追问</span></div>
+      <h2 id="m7-title" class="mod-title">问答助手</h2>
+      <p class="persona"><svg class="mark" viewBox="0 0 256 256" aria-hidden="true"><use href="#mark-shape"/></svg>小南</p>
+      <p class="desc">从案例事实、分析梳理到相关方模拟，小南帮你检索案例材料、理解机制与立场，每个回答都可以回到依据继续核对。</p>
+      <a class="btn btn-ink" href="assistant.html">向小南提问 <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="qa">
+      <a class="qa-shot" href="assistant.html" data-speed="0.25" aria-label="打开小南问答工作台">
+        <img src="./homepage-assets/20261112/assistant-720.webp" srcset="./homepage-assets/20261112/assistant-720.webp 720w, ./homepage-assets/20261112/assistant-1440.webp 1440w" sizes="(max-width: 860px) 92vw, 46vw" width="1440" height="960" alt="小南问答工作台：从案例里找答案" loading="lazy" decoding="async" />
+      </a>
+      <ul class="bubbles">
+        <li data-speed="-0.5"><span>案例事实</span>南京南站为什么会出现“九龙治水”？</li>
+        <li data-speed="-0.9"><span>分析梳理</span>平台如何重新组织分散的服务事项？</li>
+        <li data-speed="-1.3"><span>相关方模拟</span>站在不同主体的立场，怎样理解协作中的分歧？</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-    <noscript><div class="noscript">开启 JavaScript 可查看完整 Hero 动画；封面入口不受影响。</div></noscript>
-    <script src="./showcase.js" defer></script>
-  </body>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <svg class="mark" viewBox="0 0 256 256" aria-hidden="true"><use href="#mark-shape"/></svg>
+        <div><strong>南雍治道</strong><span>从平台化到智能化 · 南京南站案例研究</span></div>
+      </div>
+      <a class="foot-top-link" href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+    </div>
+    <ol class="foot-links">
+      <li><a href="presentation.html">案例呈现</a></li><li><a href="portfolio.html">案例作品集</a></li><li><a href="film.html">案例视频</a></li><li><a href="studio/">策研平台</a></li><li><a href="https://view.hubcoord.cn/app.html?view=work&amp;module=model">三维模型</a></li><li><a href="https://view.hubcoord.cn/app.html?view=work&amp;module=game">决策情境</a></li><li><a href="assistant.html">问答助手</a></li>
+    </ol>
+    <div class="foot-bottom">
+      <span>NANJING SOUTH STATION / 2026</span>
+      <a id="icp-filing" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">苏ICP备2026057101号-2</a>
+    </div>
+  </div>
+</footer>
+
+<noscript><style>.hero{height:auto}.hero .stage{position:relative}.hero-title .ln,.kicker{opacity:1}.hero-mark,.hero-intro,.hero-fadeout{display:none}.m3{height:auto}.m3 .stage{position:relative;height:auto}.film-head{position:relative;top:auto;padding-top:90px}.film-frame{position:relative;width:auto;height:auto;aspect-ratio:16/9;margin:0 16px}.film-copy{position:relative;opacity:1;margin:24px 16px 80px}.claims span,.steps li,.branch-steps li,.toc li{opacity:1;color:inherit}.slats-img{opacity:1}.lg[data-lg="0"]{opacity:1}</style></noscript>
+<script src="./homepage-assets/20261112/hub.js?v=2" defer></script>
+</body>
 </html>

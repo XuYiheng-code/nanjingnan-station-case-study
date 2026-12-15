@@ -100,6 +100,11 @@ def security_headers(response):
         "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; "
         "form-action 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'"
     )
+    # Competition documents embed their scripts, styles and offline 3D Blob frames.
+    if request.path in {"/presentation.html", "/portfolio.html"}:
+        response.headers["Content-Security-Policy"] = "base-uri 'self'; object-src 'none'"
+        response.headers["X-Frame-Options"] = "SAMEORIGIN"
+        response.headers["Cache-Control"] = "no-cache"
     if request.path.startswith("/api/") or request.path in {"/healthz", "/readyz"}:
         response.headers["Cache-Control"] = "no-store"
     return response
@@ -1004,7 +1009,13 @@ def cad_static_asset(asset_name: str):
 @app.get("/<path:asset_name>")
 def root_static_asset(asset_name: str):
     """从根路径提供评委展示站的多页面和本地资源。"""
+    legacy_presentations = {"story.html": "/presentation.html#top", "analysis.html": "/portfolio.html#opening"}
+    if asset_name in legacy_presentations:
+        return redirect(legacy_presentations[asset_name], code=302)
     allowed_assets = {
+        "presentation.html",
+        "portfolio.html",
+        "competition-entry.css",
         "agent-home.html",
         "analysis.html",
         "assistant.css",
@@ -1050,6 +1061,16 @@ def root_static_asset(asset_name: str):
         "showcase.js",
         "styles.css",
     }
+    # The homepage previews are static, versioned assets; keep the allowlist explicit.
+    allowed_assets.update(
+        f"homepage-assets/20261022/{name}"
+        for name in [
+            "exhibition.css", "exhibition.js",
+            *[f"{module}-{width}.webp"
+              for module in ("presentation", "portfolio", "film", "model", "game", "assistant")
+              for width in (720, 1440)],
+        ]
+    )
     if asset_name not in allowed_assets:
         return jsonify({"error_code": "not_found", "message": "资源不存在。"}), 404
     return send_from_directory(ROOT / "static", asset_name)

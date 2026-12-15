@@ -1,0 +1,31 @@
+:root{--ink:#102a43;--red:#a5483c;--paper:#f3eee5;--line:rgba(16,42,67,.14);font-family:"PingFang SC","Songti SC",system-ui,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#cfd8da;overflow:hidden}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block}
+.labels{position:absolute;inset:0;pointer-events:none}
+#panel{position:fixed;left:16px;top:16px;bottom:16px;width:300px;overflow:auto;background:rgba(243,238,229,.94);border:1px solid var(--line);border-radius:10px;padding:16px 16px 12px;box-shadow:0 8px 30px rgba(16,42,67,.18);backdrop-filter:blur(6px)}
+#panel h1{font-size:19px;margin:0 0 6px;letter-spacing:.04em}
+#panel header p{margin:0 0 12px;font-size:12px;line-height:1.6;color:#4a5d6b}
+#panel h2{font-size:12px;margin:14px 0 8px;color:var(--red);letter-spacing:.1em}
+#panel .grid,#panel .levels{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#panel button{font:inherit;font-size:13px;padding:7px 8px;border:1px solid var(--line);background:#fff;border-radius:6px;color:var(--ink);cursor:pointer;text-align:left}
+#panel button:hover{border-color:var(--ink)}
+#panel button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#panel label{display:flex;align-items:center;gap:6px;font-size:13px;margin:5px 0}
+#panel label small{color:#7a8794;font-size:11px}
+#panel details{margin-top:14px;font-size:12px;line-height:1.6}
+#panel summary{cursor:pointer;color:var(--red);font-weight:600}
+.legend{padding-left:0;list-style:none}.legend li{margin:6px 0}
+.legend b{display:inline-block;font-size:11px;padding:0 5px;border-radius:3px;margin-right:6px;color:#fff}
+.c-m{background:#2f7d5b}.c-o{background:#3b6fa0}.c-d{background:#8a6a3c}.c-e{background:#a5483c}
+.src{padding-left:18px;color:#4a5d6b}
+.tag{font-size:12px;padding:2px 7px;border-radius:4px;background:rgba(16,42,67,.82);color:#fff;white-space:nowrap;transform:translateY(-8px)}
+.tag.big{font-size:15px;background:rgba(165,72,60,.9)}
+.tag.yard{background:rgba(59,111,160,.85)}
+.tag.lv{background:rgba(243,238,229,.95);color:var(--ink);border:1px solid var(--ink)}
+.tag.park{background:rgba(70,70,70,.8);font-size:11px}
+#compass{position:fixed;right:22px;top:22px;width:54px;height:54px;border-radius:50%;background:rgba(243,238,229,.92);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--red)}
+#compass::before{content:"";position:absolute;top:6px;left:50%;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:16px solid var(--red);transform:translateX(-50%)}
+#compass span{margin-top:18px}
+@media (max-width:720px){#panel{top:auto;left:8px;right:8px;width:auto;height:42vh;bottom:8px}}

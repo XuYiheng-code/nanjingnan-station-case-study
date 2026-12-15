@@ -1,0 +1,7 @@
+# Runtime contract for the upstream simulation engine and our Flask workspace.
+# Install the CPU torch wheel first; constraints prevent CUDA packages on this host.
+-r ../backend/requirements.txt
+torch==2.9.1+cpu
+gunicorn==23.0.0
+aiosqlite==0.20.0
+networkx==3.4.2

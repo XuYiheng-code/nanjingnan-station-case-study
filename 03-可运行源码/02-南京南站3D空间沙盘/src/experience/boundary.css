@@ -1,0 +1,376 @@
+.boundary-app {
+  --boundary-surface: rgb(250 252 251 / 97%);
+  --boundary-line: #cdd8d1;
+  --boundary-ink: #29372f;
+  --boundary-muted: #5b6b62;
+  --boundary-green: #28604c;
+  --boundary-rust: #ad513d;
+  --boundary-header: 88px;
+  --boundary-bottom: 102px;
+  --experience-green: var(--boundary-green);
+  --experience-ink: var(--boundary-ink);
+  --experience-muted: var(--boundary-muted);
+  --experience-line: var(--boundary-line);
+  --experience-header-height: var(--boundary-header);
+  background: #dbe2de;
+  color: var(--boundary-ink);
+}
+.boundary-app :is(button, select, summary, input, a) { min-height: 44px; }
+.boundary-app :is(button, select, input, summary, a):focus-visible { outline: 3px solid #a86c27; outline-offset: 3px; }
+.boundary-app :is(button, a, select) { -webkit-tap-highlight-color: transparent; }
+.boundary-app button:disabled { opacity: .55; }
+.boundary-app .boundary-icon { border-radius: 4px; }
+.boundary-app .boundary-icon[aria-pressed="true"] { color: var(--boundary-green); background: #e8f0e9; }
+.boundary-app .boundary-header {
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 auto;
+  height: calc(var(--boundary-header) + env(safe-area-inset-top));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 240px) auto auto;
+  align-items: center;
+  gap: 22px;
+  padding: calc(12px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 12px max(20px, env(safe-area-inset-left));
+  border-bottom: 1px solid var(--boundary-line);
+  background: var(--boundary-surface);
+}
+.boundary-app .boundary-brand { min-width: 0; }
+.boundary-app .boundary-brand h1 { font: 600 23px/1.25 "Songti SC", "STSong", serif; overflow-wrap: anywhere; }
+.boundary-app .boundary-brand p { margin-top: 5px; color: var(--boundary-muted); font-size: 12px; }
+.boundary-app .boundary-scenario { min-width: 0; }
+.boundary-app .boundary-scenario .experience-scenario-picker { width: 100%; }
+.boundary-app .boundary-scenario select { min-height: 44px; border: 0; background: transparent; padding: 0 6px 0 0; font-size: 12px; }
+.boundary-app select { width: 100%; min-width: 0; border: 1px solid var(--boundary-line); border-radius: 4px; background: #f8faf8; padding: 6px 24px 6px 10px; font-size: 12px; }
+.boundary-app .boundary-clock { min-width: 104px; font-variant-numeric: tabular-nums; }
+.boundary-app .boundary-clock span { display: block; color: var(--boundary-muted); font-size: 11px; }
+.boundary-app .boundary-clock strong { font: 500 19px/1.4 "SFMono-Regular", Consolas, monospace; }
+.boundary-app .boundary-tools { display: flex; gap: 2px; }
+.boundary-app .boundary-locations {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--boundary-header) + 16px + env(safe-area-inset-top));
+  left: max(20px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  background: var(--boundary-surface);
+  border: 1px solid var(--boundary-line);
+  border-radius: 5px;
+}
+.boundary-app .boundary-locations > button { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 76px; padding: 0 10px; border: 0; background: transparent; font-size: 12px; }
+.boundary-app .boundary-locations > button:hover { background: #e9f0e9; }
+.boundary-app .boundary-locations > button[aria-pressed="true"] { background: var(--boundary-green); color: #fff; }
+.boundary-app .boundary-return { text-decoration: none; color: var(--boundary-muted); border-left: 1px solid var(--boundary-line); border-radius: 0; }
+.boundary-app .boundary-scene-caption { position: absolute; top: calc(var(--boundary-header) + 77px + env(safe-area-inset-top)); left: max(23px, env(safe-area-inset-left)); z-index: 2; display: grid; gap: 1px; pointer-events: none; text-shadow: 0 1px 5px #fff, 0 0 14px #fff; }
+.boundary-app .boundary-scene-caption { max-width: calc(100% - 40px); }
+.boundary-app .boundary-scene-caption > span { font-size: 13px; font-weight: 600; }
+.boundary-app .boundary-scene-caption small { color: #40574b; font-size: 11px; }
+.boundary-app .boundary-world { overflow: hidden; }
+.boundary-app .boundary-world canvas { display: block; touch-action: none; }
+.boundary-app .boundary-operations { position: absolute; z-index: 3; inset: 0; pointer-events: none; }
+.boundary-app .boundary-side {
+  position: absolute;
+  top: calc(var(--boundary-header) + 16px + env(safe-area-inset-top));
+  bottom: calc(var(--boundary-bottom) + 16px + env(safe-area-inset-bottom));
+  right: max(20px, env(safe-area-inset-right));
+  width: 334px;
+  max-width: calc(100% - 40px);
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+  background: var(--boundary-surface);
+  border: 1px solid var(--boundary-line);
+  border-radius: 5px;
+}
+.boundary-app .boundary-report { padding: 9px 14px 12px; }
+.boundary-app .boundary-section-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-width: 0; }
+.boundary-app .boundary-section-heading .experience-eyebrow { font-size: 11px; }
+.boundary-app .boundary-report .boundary-icon { margin-right: -7px; }
+.boundary-app .boundary-report .boundary-icon[aria-pressed="true"] > svg { transform: rotate(180deg); }
+.boundary-app .boundary-briefing { font-size: 13px; line-height: 1.6; }
+.boundary-app .boundary-report-details { display: none; margin-top: 9px; }
+.boundary-app .boundary-report-details[data-open="true"] { display: block; }
+.boundary-app .boundary-authority { color: #41594b; font-size: 11px; line-height: 1.6; }
+.boundary-app .boundary-observation { display: flex; justify-content: space-between; align-items: baseline; gap: 9px; margin-top: 10px; }
+.boundary-app .boundary-observation > span { min-width: 0; font-size: 11px; color: var(--boundary-muted); }
+.boundary-app .boundary-observation b { color: var(--boundary-rust); font-weight: 500; }
+.boundary-app .boundary-observation strong { flex-shrink: 0; font-size: 23px; font-variant-numeric: tabular-nums; }
+.boundary-app .boundary-observation small { font-size: 11px; font-weight: 400; color: var(--boundary-muted); }
+.boundary-app .boundary-report-times { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 10px; color: var(--boundary-muted); font-variant-numeric: tabular-nums; margin-top: 2px; }
+.boundary-app .boundary-report-text { margin-top: 10px; padding-left: 9px; border-left: 2px solid #8eae9a; font-size: 12px; }
+.boundary-app .boundary-latest-event { display: flex; gap: 6px; align-items: flex-start; margin-top: 10px; color: var(--boundary-muted); font-size: 11px; }
+.boundary-app .boundary-latest-event svg { margin-top: 3px; }
+.boundary-app .boundary-latest-event time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.boundary-app .boundary-actions { border-top: 1px solid var(--boundary-line); padding: 12px 14px; }
+.boundary-app .boundary-primary { display: grid; gap: 9px; }
+.boundary-app .boundary-action { width: 100%; display: grid; grid-template-columns: 18px minmax(0, 1fr) 15px; align-items: center; gap: 8px; min-height: 44px; padding: 8px 10px; text-align: left; border: 1px solid #b8cebf; border-radius: 4px; background: #edf4ee; color: var(--boundary-green); font-size: 13px; line-height: 1.4; }
+.boundary-app .boundary-action span { min-width: 0; overflow-wrap: anywhere; }
+.boundary-app .boundary-action:not(:disabled):hover { background: #dfede3; border-color: #6b9980; }
+.boundary-app .boundary-action:disabled { opacity: 1; color: #69756d; background: #f3f5f3; border-color: #d4ddd6; }
+.boundary-app .boundary-action-wrap > p { margin-top: 3px; color: var(--boundary-muted); font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
+.boundary-app .boundary-more-actions { margin-top: 8px; }
+.boundary-app .boundary-more-actions summary { display: flex; align-items: center; gap: 7px; list-style: none; font-size: 12px; cursor: pointer; color: var(--boundary-muted); }
+.boundary-app .boundary-more-actions summary::-webkit-details-marker { display: none; }
+.boundary-app .boundary-more-actions summary > svg:last-child { margin-left: auto; }
+.boundary-app .boundary-more-actions[open] summary > svg:last-child { transform: rotate(180deg); }
+.boundary-app .boundary-more-actions > div { display: grid; gap: 10px; padding-top: 3px; }
+.boundary-app .boundary-resources { position: absolute; inset: auto 0 0; min-height: calc(var(--boundary-bottom) + env(safe-area-inset-bottom)); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px; padding: 14px max(20px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); background: var(--boundary-surface); border-top: 1px solid var(--boundary-line); pointer-events: auto; }
+.boundary-app .boundary-teams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.boundary-app .boundary-team { min-width: 0; }
+.boundary-app .boundary-team-heading { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.boundary-app .boundary-team-heading > svg { color: var(--boundary-green); }
+.boundary-app .boundary-team-heading > span { margin-left: auto; color: var(--boundary-muted); font-size: 11px; }
+.boundary-app .boundary-team > p { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 6px; color: var(--boundary-muted); font-size: 11px; margin-top: 6px; }
+.boundary-app .boundary-team time { font-variant-numeric: tabular-nums; }
+.boundary-app .boundary-team progress { display: block; width: 100%; height: 3px; border: 0; border-radius: 0; margin-top: 8px; background: #dce4dd; accent-color: var(--boundary-green); appearance: none; }
+.boundary-app .boundary-team progress::-webkit-progress-bar { background: #dce4dd; }
+.boundary-app .boundary-team progress::-webkit-progress-value { background: var(--boundary-green); }
+.boundary-app .boundary-team progress::-moz-progress-bar { background: var(--boundary-green); }
+.boundary-app .boundary-team[data-status="idle"] progress { opacity: .6; }
+.boundary-app .boundary-request { border-left: 1px solid var(--boundary-line); padding-left: 20px; min-width: 0; }
+.boundary-app .boundary-request > div { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.boundary-app .boundary-request svg { color: #996619; }
+.boundary-app .boundary-request > div > span { margin-left: auto; color: #81581c; font-size: 11px; text-align: right; }
+.boundary-app .boundary-request > p { margin-top: 6px; font-size: 11px; color: var(--boundary-muted); line-height: 1.5; overflow-wrap: anywhere; }
+.boundary-app .boundary-pause-marker { position: absolute; z-index: 4; top: calc(var(--boundary-header) + 16px + env(safe-area-inset-top)); left: 43%; display: flex; align-items: center; gap: 6px; padding: 0 3px 0 10px; border: 1px solid #d5bf91; background: #f9f5eb; border-radius: 4px; color: #79561f; font-size: 11px; }
+.boundary-app .boundary-toast { position: absolute; z-index: 6; bottom: calc(var(--boundary-bottom) + 18px + env(safe-area-inset-bottom)); left: 20px; width: min(490px, calc(100% - 400px)); display: flex; align-items: center; gap: 8px; padding: 0 4px 0 12px; background: #2c4034; color: #fff; border-radius: 4px; }
+.boundary-app .boundary-toast p { flex: 1; min-width: 0; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.boundary-app .boundary-toast .boundary-icon:hover { background: #435f4b; color: #fff; }
+.boundary-inline-feedback { display: block; margin-top: 8px !important; border-left: 2px solid var(--boundary-green); padding-left: 8px; font-size: 12px; color: var(--boundary-muted); }
+.boundary-app .step-guide { padding: 14px; }
+.boundary-app .experience-participant-section { padding: 12px 14px; }
+.boundary-app .boundary-recovery { position: absolute; z-index: 8; top: 42%; left: 45%; transform: translate(-50%, -50%); width: min(330px, calc(100% - 32px)); text-align: center; padding: 22px; border: 1px solid var(--boundary-line); border-radius: 6px; background: #fafcfb; box-shadow: 0 12px 40px rgb(29 50 37 / 15%); }
+.boundary-app .boundary-recovery > svg { color: var(--boundary-green); }
+.boundary-app .boundary-recovery h2 { margin-top: 9px; font-size: 17px; }
+.boundary-app .boundary-recovery p { margin-top: 8px; color: var(--boundary-muted); font-size: 12px; }
+.boundary-app .boundary-recovery .boundary-command { margin: 14px auto 0; }
+.boundary-app .boundary-command { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; border: 1px solid var(--boundary-green); background: var(--boundary-green); color: #fff; border-radius: 4px; padding: 8px 12px; font-size: 12px; line-height: 1.4; text-decoration: none; overflow-wrap: anywhere; }
+.boundary-app .boundary-command:hover { background: #1c4d3b; }
+.boundary-app .boundary-command-secondary { border-color: var(--boundary-line); background: #f1f5f1; color: var(--boundary-green); }
+.boundary-app .boundary-command-secondary:hover { background: #e4ede6; }
+.boundary-app .boundary-dialog { --experience-line: var(--boundary-line); width: min(610px, calc(100% - 32px)); max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); color: var(--boundary-ink); background: #fafcfb; }
+.boundary-app .boundary-dialog-wide { width: min(1120px, calc(100% - 40px)); }
+.boundary-app .boundary-dialog-header { position: sticky; z-index: 2; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--boundary-line); background: #fafcfb; }
+.boundary-app .boundary-dialog-header h2 { margin-top: 3px; font-size: 21px; line-height: 1.4; }
+.boundary-app .boundary-dialog-header .experience-eyebrow { font-size: 11px; }
+.boundary-app .boundary-dialog-body { padding: 20px 22px 24px; }
+.boundary-app .boundary-settings-row { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--boundary-line); padding: 6px 0; font-size: 13px; }
+.boundary-app .boundary-settings-row > select { width: 180px; }
+.boundary-app .boundary-settings fieldset { min-width: 0; border: 0; padding: 20px 0 0; margin: 20px 0 0; }
+.boundary-app .boundary-settings legend { font-weight: 600; font-size: 14px; padding: 0; }
+.boundary-app .boundary-settings fieldset .boundary-command { margin-top: 18px; }
+.boundary-app .boundary-settings-reset { margin-top: 16px; }
+.boundary-app .boundary-switch { cursor: pointer; }
+.boundary-app .boundary-switch input { width: 44px; height: 44px; margin: 0; accent-color: var(--boundary-green); cursor: pointer; }
+.boundary-app .boundary-source-note { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; line-height: 1.7; padding-bottom: 18px; color: #465c4c; }
+.boundary-app .boundary-source-note svg { margin-top: 3px; }
+.boundary-app .boundary-sources > section { padding: 18px 0; border-top: 1px solid var(--boundary-line); scroll-margin-top: 96px; }
+.boundary-app .boundary-sources > section > div { display: flex; align-items: baseline; gap: 12px; }
+.boundary-app .boundary-sources > section > div > span { font: 600 13px "SFMono-Regular", Consolas, monospace; color: var(--boundary-green); }
+.boundary-app .boundary-sources h3 { font-size: 15px; }
+.boundary-app .boundary-sources small { display: block; color: var(--boundary-muted); font-size: 11px; margin: 4px 0 7px 38px; }
+.boundary-app .boundary-sources section p { font-size: 13px; line-height: 1.7; }
+.boundary-app .boundary-actor-sources dl { margin: 10px 0 0; font-size: 12px; line-height: 1.7; }
+.boundary-app .boundary-actor-sources dl > div { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 10px; padding: 5px 0; }
+.boundary-app .boundary-actor-sources dt { color: var(--boundary-green); }
+.boundary-app .boundary-actor-sources dd { margin: 0; }
+.boundary-app .boundary-sources [data-selected="true"] { border-top-color: var(--boundary-green); }
+.boundary-app .boundary-source-caption { border-top: 1px solid var(--boundary-line); padding-top: 16px; color: var(--boundary-muted); font-size: 11px; line-height: 1.7; }
+.boundary-app .boundary-outcome { display: flex; align-items: flex-start; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--boundary-line); }
+.boundary-app .boundary-outcome > svg { color: var(--boundary-green); margin-top: 2px; }
+.boundary-app .boundary-outcome h3 { font-size: 18px; line-height: 1.5; }
+.boundary-app .boundary-outcome p { font-size: 13px; color: var(--boundary-muted); margin-top: 5px; line-height: 1.7; }
+.boundary-app .boundary-debrief-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 24px; }
+.boundary-app .boundary-debrief-section { padding: 18px 0; border-bottom: 1px solid var(--boundary-line); min-width: 0; }
+.boundary-app .boundary-debrief-section h3, .boundary-app .boundary-discussion h3 { display: flex; align-items: center; gap: 7px; font-size: 14px; line-height: 1.5; }
+.boundary-app .boundary-debrief-section ul { padding-left: 18px; margin: 11px 0 0; font-size: 12px; line-height: 1.75; }
+.boundary-app .boundary-debrief-section li + li { margin-top: 7px; }
+.boundary-app .boundary-debrief-section > p { margin-top: 10px; font-size: 12px; line-height: 1.7; }
+.boundary-app .boundary-chart-key { display: flex; gap: 20px; margin: 11px 0 4px; font-size: 11px; color: var(--boundary-muted); }
+.boundary-app .boundary-chart-key > span { display: inline-flex; align-items: center; gap: 6px; }
+.boundary-app .boundary-chart-key i { width: 19px; border-top: 3px solid var(--boundary-green); }
+.boundary-app .boundary-chart-key > span:last-child i { border-top: 3px dashed var(--boundary-rust); }
+.boundary-app .boundary-history-chart svg { display: block; width: 100%; aspect-ratio: 680 / 190; }
+.boundary-app .boundary-history-chart text { font: 11px "PingFang SC", sans-serif; fill: var(--boundary-muted); }
+.boundary-app .boundary-scrub { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px 72px; align-items: center; gap: 3px; margin-top: 4px; }
+.boundary-app .boundary-scrub label { min-width: 0; }
+.boundary-app .boundary-scrub input { display: block; width: 100%; margin: 0; accent-color: var(--boundary-green); cursor: pointer; }
+.boundary-app .boundary-scrub output { text-align: right; font: 12px "SFMono-Regular", Consolas, monospace; font-variant-numeric: tabular-nums; }
+.boundary-app .boundary-snapshots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 12px; }
+.boundary-app .boundary-snapshots > section + section { border-left: 1px solid var(--boundary-line); padding-left: 18px; }
+.boundary-app .boundary-snapshots [data-record="role"] > .experience-eyebrow { color: var(--boundary-rust); }
+.boundary-app .boundary-snapshots h4 { font-size: 12px; font-weight: 400; margin: 6px 0 2px; }
+.boundary-app .boundary-snapshots h4 strong { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.boundary-app .boundary-snapshots p { font-size: 11px; line-height: 1.7; color: var(--boundary-muted); }
+.boundary-app .boundary-snapshots dl { margin: 10px 0 0; font-size: 11px; }
+.boundary-app .boundary-snapshots dl > div { display: flex; flex-wrap: wrap; gap: 3px 8px; margin-top: 5px; }
+.boundary-app .boundary-snapshots dt { color: var(--boundary-muted); }
+.boundary-app .boundary-snapshots dd { margin: 0; }
+.boundary-app .boundary-snapshot-note { margin-top: 12px; }
+.boundary-app .boundary-section-heading > span:not(.experience-eyebrow) { color: var(--boundary-muted); font-size: 11px; }
+.boundary-app .boundary-timeline { max-height: 300px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.boundary-app .boundary-events { list-style: none; padding: 0; margin: 12px 0 0; }
+.boundary-app .boundary-events > li { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 9px; padding: 10px 0; border-bottom: 1px solid #e4e9e5; font-size: 12px; line-height: 1.7; }
+.boundary-app .boundary-events time { color: var(--boundary-muted); font-size: 10px; font-variant-numeric: tabular-nums; padding-top: 1px; }
+.boundary-app .boundary-evidence-links { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+.boundary-app .boundary-evidence-links button, .boundary-app .boundary-source-command { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; color: var(--boundary-green); font-size: 11px; padding: 0 7px; }
+.boundary-app .boundary-evidence-links button:hover, .boundary-app .boundary-source-command:hover { background: #e8f0e8; }
+.boundary-app .boundary-source-command { padding-left: 0; margin-top: 4px; }
+.boundary-app .boundary-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin: 16px 0 0; }
+.boundary-app .boundary-metrics dt { font-size: 11px; color: var(--boundary-muted); }
+.boundary-app .boundary-metrics dd { margin: 3px 0 0; font-size: 19px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.boundary-app .boundary-metrics small { font-size: 10px; font-weight: 400; color: var(--boundary-muted); }
+.boundary-app .boundary-checkpoints { display: grid; gap: 7px; margin-top: 11px; }
+.boundary-app .boundary-checkpoints button { display: grid; grid-template-columns: 17px minmax(0, 1fr) 15px; gap: 8px; align-items: center; text-align: left; border: 1px solid var(--boundary-line); background: #f3f7f3; padding: 8px 10px; color: var(--boundary-green); }
+.boundary-app .boundary-checkpoints button:hover { border-color: #86a592; background: #e9f1ea; }
+.boundary-app .boundary-checkpoints strong { display: block; font-size: 12px; font-weight: 500; }
+.boundary-app .boundary-checkpoints small { display: block; color: var(--boundary-muted); font-size: 10px; margin-top: 2px; }
+.boundary-app .boundary-retry-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 14px; }
+.boundary-app .boundary-discussion { padding: 20px 0; border-bottom: 1px solid var(--boundary-line); }
+.boundary-app .boundary-discussion ol { padding-left: 21px; font-size: 13px; line-height: 1.8; margin: 12px 0 0; }
+.boundary-app .boundary-discussion li + li { margin-top: 7px; }
+.boundary-app .boundary-debrief-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.boundary-app .boundary-debrief-footer > span { font-size: 11px; color: var(--boundary-muted); }
+.boundary-app .boundary-empty { color: var(--boundary-muted); font-size: 12px; }
+
+@media (min-width: 761px) and (max-height: 820px) {
+  .boundary-app .boundary-report-details { display: none; }
+  .boundary-app .boundary-report-details[data-open="true"] { display: block; }
+  .boundary-app .boundary-report { padding-bottom: 9px; }
+  .boundary-app .boundary-primary { gap: 7px; }
+  .boundary-app .boundary-action-wrap > p { font-size: 10px; }
+}
+@media (min-width: 761px) and (max-width: 1130px) {
+  .boundary-app .boundary-header { grid-template-columns: minmax(0, 1fr) minmax(170px, 210px) auto auto; gap: 12px; padding-right: 14px; padding-left: 14px; }
+  .boundary-app .boundary-brand h1 { font-size: 20px; }
+  .boundary-app .boundary-clock { min-width: 92px; }
+  .boundary-app .boundary-clock strong { font-size: 17px; }
+  .boundary-app .boundary-tools { gap: 0; }
+  .boundary-app .boundary-side { width: 314px; right: 14px; }
+}
+@media (min-width: 761px) and (max-height: 620px) {
+  .boundary-app { --boundary-header: 74px; --boundary-bottom: 84px; }
+  .boundary-app .boundary-report { padding-top: 3px; }
+  .boundary-app .boundary-briefing { font-size: 12px; }
+  .boundary-app .boundary-actions { padding-top: 9px; padding-bottom: 7px; }
+  .boundary-app .boundary-primary { gap: 5px; }
+  .boundary-app .boundary-resources { padding-top: 10px; padding-bottom: calc(9px + env(safe-area-inset-bottom)); }
+  .boundary-app .boundary-action-wrap > p { margin-top: 2px; }
+}
+@media (max-width: 760px) {
+  .boundary-app { --boundary-header: 112px; --boundary-bottom: 90px; }
+  .boundary-app .boundary-header { grid-template-columns: minmax(0, 1fr) 132px; gap: 4px 9px; align-content: center; padding: calc(7px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 6px max(12px, env(safe-area-inset-left)); }
+  .boundary-app .boundary-brand h1 { font-size: 18px; }
+  .boundary-app .boundary-brand p { font-size: 10px; margin-top: 3px; }
+  .boundary-app .boundary-clock { grid-column: 2; grid-row: 1; min-width: 0; text-align: right; }
+  .boundary-app .boundary-clock strong { font-size: 15px; }
+  .boundary-app .boundary-clock span { font-size: 10px; }
+  .boundary-app .boundary-scenario { grid-column: 1; grid-row: 2; }
+  .boundary-app .boundary-scenario select { font-size: 10px; }
+  .boundary-app .boundary-tools { grid-column: 2; grid-row: 2; justify-content: flex-end; gap: 0; }
+  .boundary-app .boundary-tools .boundary-icon[data-action="restart"], .boundary-app .boundary-tools .boundary-icon[data-action="fullscreen"] { display: none; }
+  .boundary-app .boundary-locations { top: calc(var(--boundary-header) + 8px + env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); gap: 2px; }
+  .boundary-app .boundary-locations > button { flex: 1; min-width: 0; padding: 0 6px; font-size: 11px; gap: 5px; }
+  .boundary-app .boundary-scene-caption { top: calc(var(--boundary-header) + 65px + env(safe-area-inset-top)); left: max(14px, env(safe-area-inset-left)); }
+  .boundary-app .boundary-scene-caption > span { font-size: 11px; }
+  .boundary-app .boundary-scene-caption small { font-size: 10px; }
+  .boundary-app .boundary-operations { inset: auto 0 0; display: flex; flex-direction: column; max-height: calc(100dvh - var(--boundary-header) - 130px - env(safe-area-inset-top)); pointer-events: auto; background: var(--boundary-surface); border-top: 1px solid #b6c8bb; border-radius: 5px 5px 0 0; }
+  .boundary-app .boundary-side { position: static; width: 100%; max-width: none; border: 0; background: transparent; border-radius: 0; flex: 1 1 auto; min-height: 0; }
+  .boundary-app .boundary-report { padding: 0 max(12px, env(safe-area-inset-right)) 7px max(12px, env(safe-area-inset-left)); }
+  .boundary-app .boundary-report .boundary-section-heading { min-height: 44px; }
+  .boundary-app .boundary-report .experience-eyebrow { font-size: 11px; }
+  .boundary-app .boundary-briefing { font-size: 11px; line-height: 1.5; }
+  .boundary-app .boundary-report-details { display: none; }
+  .boundary-app .boundary-report-details[data-open="true"] { display: block; }
+  .boundary-app .boundary-actions { padding: 8px max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); }
+  .boundary-app .boundary-primary { gap: 5px; }
+  .boundary-app .boundary-action { font-size: 12px; padding-top: 7px; padding-bottom: 7px; }
+  .boundary-app .boundary-action-wrap > p { font-size: 10px; line-height: 1.4; margin-top: 2px; }
+  .boundary-app .boundary-action-wrap:has(button:not(:disabled)) > p { display: none; }
+  .boundary-app .boundary-more-actions { margin-top: 0; }
+  .boundary-app .boundary-more-actions summary { min-height: 44px; font-size: 11px; }
+  .boundary-app .boundary-more-actions > div { padding-bottom: 10px; }
+  .boundary-app .boundary-resources { position: static; flex: 0 0 auto; display: block; min-height: 0; padding: 8px max(12px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+  .boundary-app .boundary-teams { gap: 14px; }
+  .boundary-app .boundary-team-heading { gap: 4px; font-size: 11px; }
+  .boundary-app .boundary-team-heading > span { font-size: 10px; }
+  .boundary-app .boundary-team > p { font-size: 10px; margin-top: 3px; }
+  .boundary-app .boundary-team progress { margin-top: 5px; }
+  .boundary-app .boundary-request { padding: 6px 0 0; margin-top: 6px; border-left: 0; border-top: 1px solid var(--boundary-line); }
+  .boundary-app .boundary-request > div { font-size: 11px; }
+  .boundary-app .boundary-request > div > span { font-size: 10px; }
+  .boundary-app .boundary-request > p { display: none; }
+  .boundary-app .boundary-pause-marker { top: calc(var(--boundary-header) + 64px + env(safe-area-inset-top)); right: 12px; left: auto; }
+  .boundary-app .boundary-toast { display: none; }
+  .boundary-inline-feedback { display: block; margin-top: 7px !important; padding-left: 8px; border-left: 2px solid var(--boundary-green); color: var(--boundary-muted); font-size: 11px; }
+  .boundary-app .boundary-toast p { font-size: 11px; }
+  .boundary-app .boundary-recovery { top: 33%; left: 50%; padding: 17px; }
+  .boundary-app .boundary-dialog, .boundary-app .boundary-dialog-wide { width: calc(100% - 16px); max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  .boundary-app .boundary-dialog-header { padding: 12px 15px; gap: 8px; }
+  .boundary-app .boundary-dialog-header h2 { font-size: 18px; }
+  .boundary-app .boundary-dialog-header .experience-eyebrow { font-size: 10px; }
+  .boundary-app .boundary-dialog-body { padding: 14px 15px 18px; }
+  .boundary-app .boundary-debrief-layout { display: block; }
+  .boundary-app .boundary-history-chart svg { min-height: 122px; }
+  .boundary-app .boundary-snapshots { gap: 12px; }
+  .boundary-app .boundary-snapshots > section + section { padding-left: 12px; }
+  .boundary-app .boundary-snapshots .experience-eyebrow { font-size: 10px; }
+  .boundary-app .boundary-scrub { grid-template-columns: 44px minmax(0, 1fr) 44px 65px; }
+  .boundary-app .boundary-scrub output { font-size: 11px; }
+  .boundary-app .boundary-outcome h3 { font-size: 16px; }
+  .boundary-app .boundary-outcome p { font-size: 12px; }
+  .boundary-app .boundary-discussion ol { font-size: 12px; }
+  .boundary-app .boundary-settings-row { font-size: 12px; gap: 9px; }
+  .boundary-app .boundary-settings-row > select { width: 160px; }
+  .boundary-app .boundary-source-note { font-size: 12px; }
+  .boundary-app .boundary-sources section p { font-size: 12px; }
+}
+@media (max-width: 365px) {
+  .boundary-app .boundary-brand h1 { font-size: 16px; }
+  .boundary-app .boundary-scenario select { font-size: 9px; }
+  .boundary-app .boundary-team-heading { gap: 3px; }
+  .boundary-app .boundary-team-heading svg { width: 14px; }
+  .boundary-app .boundary-team-heading > span { font-size: 9px; }
+}
+@media (max-width: 760px) and (max-height: 720px) {
+  .boundary-app { --boundary-header: 102px; }
+  .boundary-app .boundary-brand p { display: none; }
+  .boundary-app .boundary-report { padding-bottom: 4px; }
+  .boundary-app .boundary-briefing { display: none; }
+  .boundary-app .boundary-resources { padding-top: 6px; }
+}
+@media (orientation: landscape) and (max-height: 510px) {
+  .boundary-app { --boundary-header: 64px; --boundary-bottom: 64px; }
+  .boundary-app .boundary-header { grid-template-columns: minmax(0, 1fr) 185px 87px auto; gap: 8px; padding-top: calc(5px + env(safe-area-inset-top)); padding-bottom: 5px; }
+  .boundary-app .boundary-brand h1 { font-size: 17px; }
+  .boundary-app .boundary-brand p { display: none; }
+  .boundary-app .boundary-scenario { grid-column: 2; grid-row: 1; }
+  .boundary-app .boundary-clock { grid-column: 3; grid-row: 1; }
+  .boundary-app .boundary-tools { grid-column: 4; grid-row: 1; border: 0; padding: 0; }
+  .boundary-app .boundary-tools .boundary-icon[data-action="restart"], .boundary-app .boundary-tools .boundary-icon[data-action="fullscreen"] { display: none; }
+  .boundary-app .boundary-locations { right: auto; top: calc(var(--boundary-header) + 8px + env(safe-area-inset-top)); }
+  .boundary-app .boundary-locations > button { min-width: 62px; }
+  .boundary-app .boundary-operations { inset: 0; background: transparent; border: 0; pointer-events: none; max-height: none; }
+  .boundary-app .boundary-side { position: absolute; top: calc(var(--boundary-header) + 8px + env(safe-area-inset-top)); bottom: calc(var(--boundary-bottom) + 8px + env(safe-area-inset-bottom)); width: 300px; max-width: 45%; right: 12px; background: var(--boundary-surface); border: 1px solid var(--boundary-line); border-radius: 4px; }
+  .boundary-app .boundary-report { padding-top: 0; padding-bottom: 0; }
+  .boundary-app .boundary-briefing, .boundary-app .boundary-report-details { display: none; }
+  .boundary-app .boundary-report-details[data-open="true"] { display: block; }
+  .boundary-app .boundary-actions { padding-top: 5px; }
+  .boundary-app .boundary-action-wrap > p { display: none; }
+  .boundary-app .boundary-primary { gap: 4px; }
+  .boundary-app .boundary-resources { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 14px; min-height: var(--boundary-bottom); padding-top: 6px; }
+  .boundary-app .boundary-request { border-top: 0; border-left: 1px solid var(--boundary-line); margin-top: 0; padding: 0 0 0 12px; }
+  .boundary-app .boundary-request > div { flex-wrap: wrap; }
+  .boundary-app .boundary-request > div > span { margin-left: 22px; flex-basis: 100%; text-align: left; }
+  .boundary-app .boundary-scene-caption { max-width: 48%; }
+  .boundary-app .boundary-pause-marker { top: calc(var(--boundary-header) + 115px); left: 20px; right: auto; }
+  .boundary-app .boundary-toast { top: auto; bottom: calc(var(--boundary-bottom) + 9px); width: calc(50% - 24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boundary-app *, .boundary-app *::before, .boundary-app *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}
+.boundary-app[data-reduced-motion="true"] *, .boundary-app[data-reduced-motion="true"] *::before, .boundary-app[data-reduced-motion="true"] *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }

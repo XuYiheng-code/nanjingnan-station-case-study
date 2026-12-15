@@ -1,0 +1,64 @@
+.step-guide, .mission-steps { min-width: 0; overflow-wrap: anywhere; }
+.step-guide-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.step-guide-tools { display: flex; align-items: center; flex: 0 0 88px; }
+.step-guide-heading h2 { min-width: 0; margin: 0; font-size: 17px; line-height: 1.45; }
+.step-guide-heading button { display: grid; place-items: center; width: 44px; height: 44px; min-width: 44px; flex: 0 0 44px; border: 0; background: transparent; color: #266449; margin: 0; }
+.step-guide p { font-size: 13px; line-height: 1.65; }
+.step-guide-situation { color: #526259; }
+.step-guide-next, .step-guide-tension { margin-top: 8px !important; }
+.step-guide-next strong, .step-guide-tension strong { font-size: 12px; }
+.step-guide-tension { color: #795d29; border-left: 2px solid #bb924a; padding-left: 8px; }
+.step-guide-process { padding: 0 16px; border-top: 1px solid #d2dcd5; min-width: 0; overflow-wrap: anywhere; }
+.step-guide-process summary { display: flex; align-items: center; gap: 7px; min-height: 44px; cursor: pointer; font-size: 12px; color: #526259; list-style: none; }
+.step-guide-process summary > svg:last-child { margin-left: auto; }
+.step-guide-process > p { font-size: 13px; margin-bottom: 10px !important; line-height: 1.65; }
+.step-guide-process summary::-webkit-details-marker { display: none; }
+.step-guide-process[open] summary > svg { transform: rotate(180deg); }
+.step-guide-process ol { margin: 0; padding: 0; list-style: none; }
+.step-guide-process li { padding: 8px 0; border-top: 1px solid #d2dcd5; }
+.step-guide-process li[aria-current="step"] > strong { color: #266449; }
+.step-guide-process li > strong { font-size: 13px; }
+.step-guide-process li > p { color: #526259; font-size: 12px; }
+.mission-steps h3 { margin: 0 0 12px; font-size: 16px; }
+.mission-steps ol { margin: 0; padding: 0; list-style: none; counter-reset: work; }
+.mission-steps li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 1px 10px; padding: 10px 0; border-top: 1px solid #d2dcd5; counter-increment: work; }
+.mission-steps li::before { content: counter(work); grid-row: 1 / 3; font: 600 14px/1.6 Consolas, monospace; color: #266449; }
+.mission-steps strong { font-size: 14px; }
+.mission-steps li p { margin: 0; font-size: 14px; color: #526259; line-height: 1.6; }
+.mission-steps-note { margin-top: 10px !important; color: #526259; font-size: 12px !important; }
+.experience-work-details { border-top: 1px solid var(--experience-line); padding: 0 16px; }
+.experience-work-details > summary { display: flex; align-items: center; gap: 7px; min-height: 44px; list-style: none; cursor: pointer; font-size: 12px; color: #526259; }
+.experience-work-details > summary > svg:last-child { margin-left: auto; }
+.experience-work-details > summary::-webkit-details-marker { display: none; }
+.experience-work-details[open] > summary > svg:last-child { transform: rotate(180deg); }
+.experience-work-details .experience-focus-report { padding: 0 0 12px; }
+.experience-participant-section { border-top: 1px solid var(--experience-line); padding: 12px 16px; }
+.experience-app .experience-inline-feedback { display: block; }
+.experience-app .experience-side, .boundary-app .boundary-operations .boundary-side { background: #fafcf9; }
+.boundary-app[data-ready] .boundary-resources { background: #fafcf9; }
+.experience-app .experience-current-actions > .experience-team-picker { margin-bottom: 8px; }
+.experience-app .experience-debrief-details > summary { display: flex; align-items: center; gap: 8px; min-height: 48px; cursor: pointer; list-style: none; color: #266449; }
+.experience-app .experience-debrief-details > summary::-webkit-details-marker { display: none; }
+.experience-app .experience-debrief-details > summary > svg:last-child { margin-left: auto; }
+.experience-app .experience-debrief-details { border-top: 1px solid var(--experience-line); margin-top: 16px; }
+.stakeholder-results { padding: 16px 0; border-top: 1px solid var(--experience-line); }
+.stakeholder-results h3 { font-size: 15px; margin-bottom: 10px; }
+.stakeholder-results dl { margin: 0; }
+.stakeholder-results dl > div { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-bottom: 1px solid #e0e6e0; }
+.stakeholder-results dt { font-size: 13px; font-weight: 600; }
+.stakeholder-results dd { margin: 0; font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+.stakeholder-results > p { margin-top: 10px; color: #526259; font-size: 12px; }
+@media (max-width: 760px), (max-height: 510px) and (max-width: 1000px) {
+  .experience-work-details { padding: 0 2px; }
+  .experience-participant-section { padding: 12px 2px; }
+  .step-guide-process { padding: 0 2px; }
+  .step-guide p { font-size: 13px; }
+  .step-guide h2 { font-size: 16px; }
+  .experience-app .experience-operations, .boundary-app[data-ready] .boundary-operations { background: #fafcf9; }
+  .experience-app[data-drawer-open="true"] .experience-operations { height: min(58dvh, 470px); }
+  .stakeholder-results dl > div { grid-template-columns: 70px minmax(0, 1fr); gap: 8px; }
+}
+.experience-app .experience-current-actions > .experience-action-wrap:has(button:not(:disabled)) > p { display: block; }
+.boundary-app .boundary-action-wrap:has(button:not(:disabled)) > p { display: block; }
+.boundary-app .boundary-action { font-size: 14px; }
+.boundary-app .boundary-action-wrap > p { font-size: 12px; line-height: 1.55; }

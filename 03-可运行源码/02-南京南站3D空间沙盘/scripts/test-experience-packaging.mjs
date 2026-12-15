@@ -1,0 +1,51 @@
+import {chromium} from '@playwright/test';
+import {pathToFileURL} from 'node:url';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {mkdir, writeFile} from 'node:fs/promises';
+
+const out = 'artifacts/experience/packaging';
+await mkdir(out, {recursive: true});
+const browser = await chromium.launch({channel: 'chromium'});
+const context = await browser.newContext({viewport: {width: 1600, height: 1000}});
+const page = await context.newPage(), errors = [], checks = [];
+page.on('pageerror', error => errors.push(error.message));
+page.on('console', message => {if (message.type() === 'error') errors.push(message.text());});
+page.on('requestfailed', request => errors.push(`${request.url()}: ${request.failure()?.errorText}`));
+try {
+  await page.goto('http://127.0.0.1:5189/app.html?view=experience&scenario=parking-01');
+  await page.getByRole('button', {name: '开始本轮', exact: true}).click();
+  await page.locator('.experience-app[data-ready=true]').waitFor({timeout: 60000});
+  assert.equal(await page.evaluate(() => Boolean(window.__EXPERIENCE_TEST__ || window.__THREE_GAME_TEST_HOOKS__ || window.__EXPERIENCE_RENDER__)), false);
+  await page.getByRole('link', {name: '回到全站空间', exact: true}).click();
+  await page.getByRole('link', {name: '进入协同现场', exact: true}).waitFor({timeout: 60000});
+  await page.screenshot({path: `${out}/whole-station.png`});
+  await page.getByRole('link', {name: '进入协同现场', exact: true}).click();
+  await page.getByRole('button', {name: '任务准备', exact: true}).click();
+  await page.getByRole('button', {name: '开始本轮', exact: true}).click();
+  await page.locator('.experience-app[data-ready=true]').waitFor({timeout: 60000});
+  checks.push('normal production route has no debug helpers and round-trips to whole station');
+
+  const offline = pathToFileURL(path.resolve('../finals-html/南京南站-协同现场.html'));
+  offline.searchParams.set('qa', '1');
+  const requested = [];
+  page.on('request', request => {if (/^https?:/.test(request.url())) requested.push(request.url());});
+  await page.goto(offline.href);
+  await page.locator('.experience-app[data-ready=true]').waitFor({timeout: 60000});
+  await page.evaluate(() => {window.__EXPERIENCE_TEST__.setPaused(true); window.__EXPERIENCE_TEST__.act({id: 'guide'}); window.__EXPERIENCE_TEST__.advance(720);});
+  await page.getByRole('dialog').waitFor();
+  assert.ok(await page.evaluate(() => window.__EXPERIENCE_TEST__.getView().debrief.completeRun));
+  await page.screenshot({path: `${out}/offline-debrief.png`});
+  await page.getByRole('button', {name: '关闭', exact: true}).click();
+  await page.getByRole('link', {name: '回到全站空间', exact: true}).click();
+  await page.getByRole('link', {name: '进入协同现场', exact: true}).waitFor({timeout: 60000});
+  assert.equal(new URL(page.url()).protocol, 'file:');
+  await page.getByRole('link', {name: '进入协同现场', exact: true}).click();
+  await page.locator('.experience-app[data-ready=true]').waitFor({timeout: 60000});
+  assert.equal(new URL(page.url()).protocol, 'file:');
+  assert.deepEqual(requested, [], 'offline game, assets and return navigation use no network');
+  checks.push('standalone HTML completes a run and round-trips offline with zero HTTP requests');
+  assert.deepEqual(errors, []);
+  await writeFile(`${out}/results.json`, JSON.stringify({checks, errors, offline: offline.href, httpRequests: requested}, null, 2));
+  console.log(`Experience packaging checks passed (${checks.length} groups)`);
+} finally {await context.close(); await browser.close();}

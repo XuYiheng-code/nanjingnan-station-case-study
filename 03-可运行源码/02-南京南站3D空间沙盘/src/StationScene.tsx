@@ -361,7 +361,7 @@ function MetroLayer({ emphasized, peak }: { emphasized: boolean; peak: boolean }
         </group>
       )}
       <FacilityLabel position={[0, -0.05, -4.4]} title="B1 地铁站厅／商业" tone="metro" />
-      <FacilityLabel position={[5.4, -1.65, 0]} title="B2 地铁站台" tone="metro" detail="1 · 3 · S1 · S3" />
+      <FacilityLabel position={[5.4, -1.65, 0]} title="B2 地铁站台" tone="metro" detail="1 · 3 · 6 · S1 · S3" />
     </group>
   );
 }

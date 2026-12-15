@@ -1,0 +1,36 @@
+.teaching-focus,
+.teaching-reflection {
+  min-width: 0;
+  margin-block: 14px;
+  color: inherit;
+  font: inherit;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.teaching-focus > h3,
+.teaching-reflection > h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.teaching-focus > p,
+.teaching-focus > ul,
+.teaching-reflection > p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.teaching-focus > .teaching-focus-question {
+  margin-bottom: 6px;
+}
+
+.teaching-focus > ul {
+  padding-inline-start: 1.4em;
+}
+
+.teaching-focus > ul > li + li {
+  margin-top: 4px;
+}

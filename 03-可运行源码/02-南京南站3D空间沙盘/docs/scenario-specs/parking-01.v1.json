@@ -1,0 +1,283 @@
+{
+  "schemaVersion": "0.1-design",
+  "scenarioId": "parking-01",
+  "chapterId": "S01",
+  "title": "车库内外的协同",
+  "documentVersion": "1.0",
+  "authoredAt": "2026-10-02",
+  "status": "design_spec_not_runtime",
+  "runtimeReady": false,
+  "runtimeBlockers": [
+    "教学容量、需求、服务率、行程、信息时效和判定阈值待编写与评审",
+    "观察点、教学路径、人员与车辆的模型绑定待验证",
+    "状态机、Schema及验收测试尚未实现",
+    "演示种子与命令日志尚未排演验证"
+  ],
+  "interpretation": {
+    "purpose": "PRD配套内容契约，不是当前应用可以加载的关卡",
+    "nullMeans": "待编写或待核，不是0，不可转成默认授权或默认运行值",
+    "conditionsAre": "中文规则描述，非可直接执行的代码表达式",
+    "casePeriodOnly": true,
+    "historicalIncidentReconstruction": false,
+    "geometryIsNavigationGrade": false,
+    "parameterProvenance": "teaching_assumption",
+    "evidenceLabels": ["case_fact", "teaching_assumption", "unverified_geometry"],
+    "openingLabel": "教学改编 · P2模型示意",
+    "dialogueLabel": "情景对白",
+    "unverifiedAuthority": "deny_direct_action_allow_scoped_request"
+  },
+  "documents": {
+    "prd": "../29-南京南站决策体验PRD-v1.0.md",
+    "script": "../30-首关交互与决赛演示脚本-v1.0.md",
+    "caseMechanisms": "../15-案例原文与停车内外决策情景.md",
+    "actorEvidence": "../22-case-governance-evidence.md",
+    "geometryEvidence": "../27-位置核验台账.md"
+  },
+  "evidence": [
+    {"id": "E01", "locator": "服务整合；20260131A", "constraint": "已纳入合同的事务可以统一组织执行"},
+    {"id": "E02", "locator": "产权混合", "constraint": "响应政府要求配合开闸不等于自行取得道路指挥权"},
+    {"id": "E03", "locator": "运营集成、任务的智能编排、边缘的现场校验", "constraint": "内部编排、到场执行、人工核查、回传分别记录"},
+    {"id": "E04", "locator": "停车场里的博弈；20251022C", "constraint": "部分场内运营与外部道路指挥分属不同主体"},
+    {"id": "E05", "locator": "云城队长的禁区", "constraint": "平台服务人员不能自行处罚或强制执法"},
+    {"id": "E06", "locator": "物业服务的壁垒；20251022E；正文表5", "constraint": "资产、运营、管养不能自动归并，邻近资源不可直接调用"},
+    {"id": "E07", "locator": "数据融通的制度壁垒；20251022B/C/D", "constraint": "案例叙述中的铁路实时客流、延误数据不默认共享给平台"},
+    {"id": "E08", "locator": "跨部门流程再造的困境；20250122B", "constraint": "两套协调链存在人员、时间和交接成本"},
+    {"id": "E09", "locator": "标准与考核的诸侯割据", "constraint": "执行完成、分别验收与整体缓解是不同状态"},
+    {"id": "E10", "locator": "选址史脚注5、正文表1、附录2表7", "constraint": "三区历史背景不等于三套站内运营体系；区位色块不是授权依据"}
+  ],
+  "modes": {
+    "presentation": {"priority": "P0", "targetWallSeconds": 240, "pauseOnDecision": true, "usesSameEngine": true},
+    "play": {"priority": "P0", "targetWallMinutes": [8, 12], "simulationMinutes": 12, "pauseOnEvidenceReading": true},
+    "seminar": {"priority": "P1", "targetWallMinutes": [15, 25], "mechanismComparison": true},
+    "clockRules": [
+      "世界时钟与演示时钟分开保存；运行速度需可见",
+      "暂停同时冻结交通、人员行程、列车与任务倒计时",
+      "演示跳转恢复完整检查点，不直接赋值队列或结局"
+    ]
+  },
+  "roles": [
+    {
+      "id": "role_coordinator",
+      "label": "交控万物当班运营协调员",
+      "actorId": "company_jiaokong_wanwu",
+      "playable": true,
+      "roleProvenance": "teaching_assumption",
+      "evidenceRefs": ["E01", "E03", "E04", "E06"],
+      "direct": ["inspect", "guide_pickup", "adjust_entry_within_contract", "verify_outcome"],
+      "request": ["road_coordination", "request_external_resources", "escalate_unresolved"],
+      "prohibited": ["traffic_command", "fine_or_force", "rail_dispatch", "read_unshared_realtime_data"]
+    },
+    {
+      "id": "role_frontline",
+      "label": "现场服务队",
+      "actorId": "company_jiaokong_wanwu",
+      "playable": false,
+      "roleProvenance": "teaching_assumption",
+      "evidenceRefs": ["E03", "E05"],
+      "direct": ["observe_assigned_area", "guide_within_contract", "report_observation"],
+      "prohibited": ["fine_or_force", "traffic_command"]
+    },
+    {
+      "id": "role_road_partner",
+      "label": "道路协作方",
+      "actorId": null,
+      "actorMappingStatus": "具体执行单位待核，不把附录历史单位直接当作现行授权主体",
+      "playable": false,
+      "roleProvenance": "teaching_assumption",
+      "evidenceRefs": ["E04", "E10"],
+      "behavior": "根据报告完整性、自身任务及资源决定受理、补充、延期或安排执行"
+    }
+  ],
+  "contextActors": [
+    {"actorId": "company_onewo_brand", "purpose": "能力与品牌背景，不替代本地执行主体", "evidenceRefs": ["E03"]},
+    {"actorId": "coord_yuhuatai_office", "purpose": "案例中的雨花侧协调关系，非色块自动派单", "evidenceRefs": ["E08", "E10"]},
+    {"actorId": "coord_jiangning_office", "purpose": "案例中的江宁侧协调关系，非色块自动派单", "evidenceRefs": ["E08", "E10"]},
+    {"actorId": "rail_nanjing_south_station", "purpose": "旅客到达及铁路信息来源主体，非平台下属", "evidenceRefs": ["E07"]},
+    {"actorId": "metro_operator_case", "purpose": "基础空间关系，不增加首关实时地铁调度任务", "evidenceRefs": ["E10"]}
+  ],
+  "teachingContract": {
+    "id": "teaching_contract_A",
+    "provenance": "teaching_assumption",
+    "visualCarrier": "P2现有模型",
+    "verifiedSceneObjectId": null,
+    "realContractConfirmed": false,
+    "scope": ["node_entry", "node_pickup", "node_internal_exit"],
+    "excludes": ["node_downstream_road", "rail_dispatch", "law_enforcement"],
+    "changesSourceOwnershipRecords": false
+  },
+  "spatialGraph": {
+    "bindingStatus": "unverified_geometry",
+    "nodes": [
+      {"id": "node_arrival", "entity": "passengers", "label": "到达层观察区", "modelBinding": null},
+      {"id": "node_walk_link", "entity": "passengers", "label": "教学步行连接", "modelBinding": null},
+      {"id": "node_outside_queue", "entity": "vehicles", "label": "外部入库等待", "modelBinding": null},
+      {"id": "node_entry", "entity": "vehicles", "label": "教学入口服务点", "modelBinding": null},
+      {"id": "node_pickup", "entity": "vehicles_and_passengers_separate", "label": "教学接人区", "modelBinding": null},
+      {"id": "node_internal_exit", "entity": "vehicles", "label": "场内离场队列", "modelBinding": null},
+      {"id": "node_downstream_road", "entity": "vehicles", "label": "出口汇入道路", "modelBinding": null},
+      {"id": "node_road_sink", "entity": "vehicles", "label": "已离开模拟边界记录", "modelBinding": null}
+    ],
+    "edges": [
+      {"from": "node_arrival", "to": "node_walk_link", "flow": "passengers"},
+      {"from": "node_walk_link", "to": "node_pickup", "flow": "passengers"},
+      {"from": "node_outside_queue", "to": "node_entry", "flow": "vehicles"},
+      {"from": "node_entry", "to": "node_pickup", "flow": "vehicles"},
+      {"from": "node_pickup", "to": "node_internal_exit", "flow": "vehicles_after_matching_or_explicit_other_departure"},
+      {"from": "node_internal_exit", "to": "node_downstream_road", "flow": "vehicles"},
+      {"from": "node_downstream_road", "to": "node_road_sink", "flow": "vehicles"}
+    ],
+    "rules": [
+      "外部道路另有背景车流源，必须进入守恒记录",
+      "车辆容量满时停在上游或显式边界等待，不能丢弃",
+      "人流独立计数；接送匹配后旅客状态变为已上车，而非凭空消失",
+      "停车位占用单独记录，不用作车道排队数量",
+      "教学路径不能称为真实导航，不能穿过楼板或轨道"
+    ]
+  },
+  "resources": {
+    "provenance": "teaching_assumption",
+    "teams": [
+      {"id": "teaching_team_1", "preferredSkill": "inspection_and_liaison", "secondarySkill": "pickup_guidance", "maxConcurrentTasks": 1},
+      {"id": "teaching_team_2", "preferredSkill": "pickup_guidance", "secondarySkill": "inspection_and_liaison", "maxConcurrentTasks": 1}
+    ],
+    "coordinator": {"id": "teaching_coordinator_1", "maxConcurrentTasks": 1, "communicationTimeMustBeLogged": true},
+    "externalResourcesPlayerOwned": false,
+    "headcountRepresentsRealRoster": false
+  },
+  "parametersToAuthor": {
+    "provenance": "teaching_assumption",
+    "fixedSimulationStepSeconds": null,
+    "scenarioSeed": null,
+    "initialCountsByNode": null,
+    "vehicleStorageByNode": null,
+    "parkingOccupancyAndCapacity": null,
+    "vehicleArrivalCurve": null,
+    "passengerArrivalCurve": null,
+    "pickupShareAndMatchingRules": null,
+    "backgroundRoadArrivalCurve": null,
+    "baselineServiceRates": null,
+    "downstreamReceivingCapacityCurve": null,
+    "guidanceEffectAndDiminishingReturns": null,
+    "entryAdjustmentPermittedRange": null,
+    "travelAndTaskDurationsSeconds": null,
+    "observationCoverageAndFreshnessSeconds": null,
+    "messageLatencySeconds": null,
+    "externalResourcesAndAvailability": null,
+    "outcomeWindowsAndThresholds": null,
+    "visualEntitySamplingRatio": null,
+    "validation": "上述必需项全部有值、有单位、有范围且通过内容评审后才能生成运行时关卡；禁止null转0"
+  },
+  "informationPolicy": {
+    "worldStateVisibleToPlayer": false,
+    "initialReports": ["接人区等待增加", "出口车流减慢"],
+    "initialUnknowns": ["下游道路即时状态", "外部主体当前可执行时段"],
+    "renderFrom": "ObservationState",
+    "unknownRendering": "静态空间或有时间戳的上次观察示意，不显示后台实时交通",
+    "cameraGrantsInformation": false,
+    "reportFields": ["observer", "observedAt", "receivedAt", "coverage", "freshness", "evidence"],
+    "omniscientView": "只在复盘或明确标记的教师视角提供；查看后不得继续计作同一轮公平决策",
+    "aiSuggestionRequiresVerification": true,
+    "trainAnimationControlledByScenario": true
+  },
+  "actions": [
+    {"id": "inspect", "guard": "可用且具备核查能力的队伍、可达观察点", "cost": "人员赶赴及观察时间", "effect": "到场观察后产生局部报告，不直接减少队列", "evidenceRefs": ["E03", "E04"]},
+    {"id": "guide_pickup", "guard": "教学合同内、适配队伍可用", "cost": "队伍行程及持续服务占用", "effect": "到场执行后改变接人服务过程，不改变道路接纳能力", "evidenceRefs": ["E01", "E03", "E04"]},
+    {"id": "adjust_entry", "guard": "教学合同许可、掌握有效存储信息且安全条件满足", "cost": "协调员操作时间与可能的内外压力转移", "effect": "在允许区间调整入口服务，满载仍禁止越界输入", "evidenceRefs": ["E02", "E04"]},
+    {"id": "prepare_request", "guard": "协调员可用", "cost": "整理报告和已做措施的时间", "effect": "形成请求草稿，可与已派出的现场任务并行", "evidenceRefs": ["E03", "E04"]},
+    {"id": "submit_request", "guard": "有可辨识地点与真实取得的线索；完整性另评估", "cost": "通信与交接时间", "effect": "创建唯一请求，可能待补充、受理或暂不能执行", "evidenceRefs": ["E04", "E08"]},
+    {"id": "follow_up", "guard": "已有请求ID、新情况或约定跟进时间", "cost": "协调时间", "effect": "更新原请求，不复制工单或强制加速外部执行", "evidenceRefs": ["E04", "E08"]},
+    {"id": "reassign_team", "guard": "目标任务可承担，确认原任务中断及行程成本", "cost": "暂停原服务并重新赶赴", "effect": "改变人员部署，不直接获得外部权限或资源", "evidenceRefs": ["E03", "E06"]},
+    {"id": "maintain_service", "guard": "已有有效在场任务", "cost": "继续占用队伍", "effect": "保持范围内服务，等待外部条件并可继续核查", "evidenceRefs": ["E01", "E04"]},
+    {"id": "verify_outcome", "guard": "有可观察的执行位置及可用人员", "cost": "复核和回传时间", "effect": "产生新观察，执行完成不等同于整体缓解", "evidenceRefs": ["E03", "E09"]},
+    {"id": "wait", "guard": "非暂停状态", "cost": "时间继续流逝", "effect": "不创建新任务，已有任务与需求继续演变", "evidenceRefs": []}
+  ],
+  "decisions": [
+    {"id": "D1", "title": "先处理哪里", "choices": [
+      {"id": "D1-A", "actionIds": ["inspect"]},
+      {"id": "D1-B", "actionIds": ["guide_pickup"]},
+      {"id": "D1-C", "actionIds": ["adjust_entry"]}
+    ], "lockedCorrectFirstChoice": false},
+    {"id": "D2", "title": "平台让哪一段动起来", "choices": [
+      {"id": "D2-A", "actionIds": ["guide_pickup", "prepare_request"], "ifGuidanceAlreadyActive": "maintain_service"},
+      {"id": "D2-B", "actionIds": ["reassign_team"]},
+      {"id": "D2-C", "actionIds": ["wait"]}
+    ], "bundledActionsStillRequireIndividualValidation": true},
+    {"id": "D3", "title": "请求之后如何继续", "choices": [
+      {"id": "D3-A", "actionIds": ["submit_request", "maintain_service"], "requestCompleteness": "完整报告"},
+      {"id": "D3-B", "actionIds": ["submit_request"], "requestCompleteness": "简要线索，可能需补充"},
+      {"id": "D3-C", "actionIds": ["wait"], "ifRequestAlreadyExists": "follow_up", "note": "无请求时暂缓提交；有请求时按条件跟进。人员转派独立操作，不与催办捆绑"}
+    ], "maximumPromotedChoices": 3}
+  ],
+  "playProgression": {
+    "actsAreNarrativeNotUnlockGates": true,
+    "actionsAvailableFromStartSubjectToGuards": ["inspect", "guide_pickup", "adjust_entry", "submit_request", "wait"],
+    "afterD1A": "报告只覆盖核查队能观察的位置；另一队仍可安排",
+    "afterD1B": "产生接人区报告，不自动揭示道路；可继续服务或另行核查、求助",
+    "afterD1C": "入口调整生效后继续提供所有满足条件的行动，不要求补做核查才能继续",
+    "ifNoAction": "世界及既有任务持续运行，到结束时间仍生成复盘",
+    "dialogueWithRoadObservation": "出口车辆正在等候汇入，下游道路也在排队。",
+    "dialogueWithoutRoadObservation": "接人区仍有车辆等待，我们正在引导。出口外侧情况还不清楚。",
+    "teamReassignmentSeparateFromFollowUp": true
+  },
+  "requestLifecycle": {
+    "states": ["draft", "submitted", "needs_information", "accepted", "deferred", "scheduled", "executing", "receipt_received"],
+    "outcomeStateIsSeparate": true,
+    "transitionsToSpecify": "状态迁移表在M1落实；暂不能执行可在资源条件变化后转已排期；已回执仍需现场复核",
+    "receiptDirectlyChangesTraffic": false
+  },
+  "stages": [
+    {"id": "ACT1", "title": "事情发生在哪里", "cameraIds": ["CAM_HUB", "CAM_ARRIVAL", "CAM_PICKUP"], "wallSeconds": [0, 25], "exit": "选中停车对象并看见资源和信息缺口"},
+    {"id": "ACT2", "title": "先处理哪里", "cameraIds": ["CAM_PICKUP", "CAM_EXIT"], "decisionId": "D1", "wallSeconds": [25, 55], "presentationChoice": "D1-A"},
+    {"id": "ACT3", "title": "平台让哪一段动起来", "cameraIds": ["CAM_EXIT", "CAM_PICKUP"], "decisionId": "D2", "wallSeconds": [55, 95], "presentationChoice": "D2-A", "guard": "依据已经收到的局部报告呈现；未知的道路仍不能泄露"},
+    {"id": "ACT4", "title": "已经请求，为什么还在等待", "cameraIds": ["CAM_ROAD", "CAM_RELATION"], "decisionId": "D3", "wallSeconds": [95, 140], "presentationChoice": "D3-A"},
+    {"id": "ACT5", "title": "没有完全恢复时，还能做什么", "cameraIds": ["CAM_PICKUP", "CAM_EXIT"], "wallSeconds": [140, 190], "actionsRemainAvailable": true},
+    {"id": "ACT6", "title": "把结果与依据放在一起", "cameraIds": ["CAM_RELATION"], "wallSeconds": [190, 240], "exit": "暂停并由日志生成复盘，不预设结局"}
+  ],
+  "cameraIds": ["CAM_HUB", "CAM_ARRIVAL", "CAM_PICKUP", "CAM_EXIT", "CAM_ROAD", "CAM_RELATION"],
+  "eventTypes": [
+    "REPORT_RECEIVED", "TASK_ACCEPTED", "TEAM_ARRIVED", "OBSERVATION_UPDATED", "SERVICE_STARTED",
+    "COORDINATION_SUBMITTED", "COORDINATION_ACCEPTED", "COORDINATION_DEFERRED",
+    "EXTERNAL_ACTION_STARTED", "EXTERNAL_ACTION_FINISHED", "OUTCOME_OBSERVED", "DEBRIEF_READY"
+  ],
+  "outcomes": [
+    {"id": "BR1", "label": "整体持续缓解", "predicateDraft": "四类队列与等待持续改善或保持已清空，无风险越阈和压力转移；不要求外部协作已执行", "thresholds": null},
+    {"id": "BR2", "label": "局部改善、外部约束持续", "predicateDraft": "场内指标改善，出口或道路仍受限；不满足风险、压力转移或整体改善判定", "thresholds": null},
+    {"id": "BR3", "label": "压力转移", "predicateDraft": "局部等待改善但其他段积压增加，整体等待未改善或存储余量恶化，且流量记录支持迁移；无优先风险条件", "thresholds": null},
+    {"id": "BR4", "label": "风险/恶化或尚未完成", "predicateDraft": "风险阈值越限，或其他结果未匹配，或判定资料不足；必须附明确原因", "thresholds": null}
+  ],
+  "outcomeClassifier": {
+    "requiredParametersMissing": "reject_scenario_start",
+    "insufficientLogOrWindow": {"outcome": "BR4", "reason": "结果尚不能确定"},
+    "firstMatchOrderWithValidEvidence": ["BR4_risk_threshold_exceeded", "BR3", "BR1", "BR2", "BR4_fallback"],
+    "fallbackReasons": ["恶化", "混合未明", "关键执行尚未完成", "判定依据不足"],
+    "trafficOutcomeRequiresCoordinationExecuted": false,
+    "separateRecords": ["trafficOutcome", "internalTaskState", "coordinationState", "acceptanceState", "causalConfidence"],
+    "naturalDemandDecline": "可得到BR1，但外部协作与平台贡献仍按实际执行及证据单独说明"
+  },
+  "debrief": {
+    "moralScore": false,
+    "separateDimensions": ["旅客与车辆等待", "风险与存储空间", "人员与跨主体等待", "未执行及未验收事项"],
+    "unknownResultLabel": "结果尚不能确定",
+    "claimsRequire": ["指标", "比较时段", "基线", "对应日志", "角色当时信息"],
+    "fairChoiceReplay": "同机制、同世界条件、同随机种子，从完整决策检查点分支",
+    "mechanismComparisonPriority": "P1",
+    "fairMechanismComparison": "需求、资源、外部条件和种子不变，执行同一策略规则，内部信息与交接机制可变",
+    "counterfactualExamples": ["外部实时数据共享", "统一考核", "新增跨界授权"],
+    "counterfactualSeparateFromPlatformImprovement": true
+  },
+  "presentationFixture": {
+    "targetOutcome": "BR2",
+    "outcomeHardcoded": false,
+    "seed": null,
+    "commandLog": null,
+    "reviewed": false,
+    "requirements": [
+      "至少一种场内服务实际改善，并在队列和任务日志中成立",
+      "外部条件使出口在结束窗口仍有约束，但不是把某部门固定为拒绝协作",
+      "同一日志在网页与离线包重演结果一致",
+      "另一个BR1演示配置可改变外部执行条件，但必须标为条件变化，不当作同条件玩家优劣比较"
+    ]
+  },
+  "acceptanceRefs": ["AC01", "AC02", "AC03", "AC04", "AC05", "AC06", "AC07", "AC08", "AC09", "AC10", "AC11", "AC12"],
+  "p1AcceptanceRefs": ["AC13"]
+}

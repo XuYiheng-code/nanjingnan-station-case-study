@@ -1,0 +1,52 @@
+[
+  {
+    "id": "K-polycentric",
+    "title": "多中心治理：多层次主体与制度安排",
+    "kind": "theory",
+    "content": "Ostrom 在诺贝尔奖访谈中讨论了多中心组织及不同层次公共和私人主体的共同工作。分析时可检查决策中心之间如何形成协作、信息联系和相互依赖。此处是来源摘要与分析提示，不能预设所有案例都应采用同一种组织安排。",
+    "source_url": "https://www.nobelprize.org/prizes/economic-sciences/2009/ostrom/164465-ostrom-williamson-interview-transcript/",
+    "review_status": "source_summary",
+    "published_at": "2009",
+    "retrieved_at": "2026-10-06"
+  },
+  {
+    "id": "K-governance",
+    "title": "交易治理：组织方式的比较",
+    "kind": "theory",
+    "content": "Williamson 在同一访谈中讨论了市场、企业以及其他治理组织。分析时可比较信息交换、协调与适应问题在不同组织方式中如何被处理。具体行为和成本参数仍需案例资料支持；该参考不提供现成的数值参数。",
+    "source_url": "https://www.nobelprize.org/prizes/economic-sciences/2009/ostrom/164465-ostrom-williamson-interview-transcript/",
+    "review_status": "source_summary",
+    "published_at": "2009",
+    "retrieved_at": "2026-10-06"
+  },
+  {
+    "id": "K-evidence-method",
+    "title": "分析方法：事实、解释与假设分开记录",
+    "kind": "method",
+    "content": "平台方法说明：材料主张保留原文定位，理论解释引用参考知识，预测假设明确显示其条件。模拟记录属于运行产物，不能回流为案例事实。此条为团队编写的方法提示，不作为外部经验研究。",
+    "source_url": "https://hubcoord.cn/studio/",
+    "review_status": "platform_method_note",
+    "published_at": "2026-10-06"
+  },
+  {
+    "id": "K-bounded-rationality",
+    "title": "有限理性与组织决策",
+    "kind": "theory",
+    "source_url": "https://www.nobelprize.org/prizes/economic-sciences/1978/press-release/",
+    "content": "Simon的组织决策研究将决策者视为知识和理性能力受限的协作主体，面对多重目标寻找可接受的方案。分析时可检视各方信息、目标与沟通关系；模拟时可提出信息边界假设。该概念不能直接提供行为概率，也不能证明案例中每个主体确实遵循某种规则。",
+    "review_status": "source_summary",
+    "source_date": "1978-10-16",
+    "checked_at": "2026-10-06"
+  },
+  {
+    "id": "K-major-decision-procedure",
+    "title": "重大行政决策程序：公众参与与风险研判",
+    "kind": "policy",
+    "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=443",
+    "content": "国务院令第713号公布的条例以县级以上地方人民政府重大行政决策为主要适用范围。第12—14条涉及资料掌握、协商及公众意见，第22—24条涉及风险评估，第33条要求过程记录与归档，第36条规定决策后评估。用于识别研究中需核对的程序环节；必须先确认案例适用范围与文件版本，模拟不能替代法定程序。",
+    "review_status": "source_summary",
+    "source_date": "2019-04-20",
+    "effective_date": "2019-09-01",
+    "checked_at": "2026-10-06"
+  }
+]

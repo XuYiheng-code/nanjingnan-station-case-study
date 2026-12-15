@@ -1,0 +1,27 @@
+.work-app { position: fixed; inset: 0; display: grid; grid-template-rows: 60px minmax(0, 1fr); background: #edf2ef; color: #20352d; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+.work-app *, .work-app *::before, .work-app *::after { box-sizing: border-box; letter-spacing: 0; }
+.work-header { display: flex; align-items: center; gap: 20px; padding: 0 24px; border-bottom: 1px solid #d6dfda; background: #fff; }
+.work-header h1 { font-size: 18px; font-weight: 600; margin: 0; flex: 1; }
+.work-header h1 span { font-size: 13px; font-weight: 400; margin-left: 12px; color: #64756d; }
+.work-home { display: flex; align-items: center; gap: 6px; min-height: 44px; color: #566a5e; text-decoration: none; font-size: 13px; }
+.work-header nav { display: grid; grid-template-columns: repeat(2, 124px); gap: 3px; padding: 3px; border: 1px solid #d6dfda; border-radius: 6px; background: #f2f5f3; }
+.work-header button { display: flex; align-items: center; justify-content: center; gap: 7px; height: 38px; padding: 0 12px; border: 1px solid transparent; border-radius: 3px; background: transparent; font: inherit; font-size: 14px; color: #607166; cursor: pointer; touch-action: manipulation; }
+.work-header button:hover { color: #234e3d; background: #e7eee9; }
+.work-header button[aria-pressed=true] { border-color: #c7d7ce; background: #fff; color: #245c45; box-shadow: 0 1px 3px #1838250d; font-weight: 600; }
+.work-header button:focus-visible, .work-home:focus-visible, .work-exit button:focus-visible { outline: 3px solid #a56a22; outline-offset: 2px; }
+.work-frame { display: block; width: 100%; height: 100%; border: 0; min-height: 0; background: #dce5e4; }
+.work-exit { max-width: 440px; width: calc(100% - 48px); padding: 24px; border: 1px solid #c8d5ce; border-radius: 6px; color: #20352d; font-family: inherit; }
+.work-exit::backdrop { background: #17241dcc; }
+.work-exit h2 { font-size: 19px; margin: 0 0 14px; }
+.work-exit p { font-size: 14px; line-height: 1.8; margin: 0 0 20px; }
+.work-exit > div { display: flex; justify-content: flex-end; gap: 12px; }
+.work-exit button { min-height: 44px; padding: 0 16px; border: 1px solid #a6b8ac; border-radius: 4px; background: #fff; color: #20352d; cursor: pointer; }
+.work-exit button:last-child { background: #23644b; color: white; }
+@media (max-width: 640px) {
+  .work-header { display: grid; grid-template-columns: 28px minmax(0, 1fr); padding: 5px 12px; gap: 10px; }
+  .work-header h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .work-home { min-height: 44px; }
+  .work-header nav { grid-column: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 2px; }
+  .work-header button { height: 44px; }
+  .work-home span { display: none; }
+}
